@@ -1,0 +1,30 @@
+import { Component } from '@angular/core';
+import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
+import {FormsModule} from '@angular/forms';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  imports: [
+    FormsModule
+  ],
+  styleUrls: ['./login.component.scss']
+})
+export class LoginComponent {
+  credentials = { email: '', password: '' };
+  errorMessage = '';
+
+  constructor(private authService: AuthService, private router: Router) {}
+
+  onLogin() {
+    this.authService.login(this.credentials).subscribe({
+      next: () => {
+        this.router.navigate(['/']);
+      },
+      error: () => {
+        this.errorMessage = 'Login failed. Please try again.';
+      }
+    });
+  }
+}

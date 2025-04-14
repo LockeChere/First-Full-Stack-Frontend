@@ -1,0 +1,13 @@
+<div class="parking-container">
+  <button class="level-btn" (click)="switchLevel()">Niveau {{currentLevel}} ↓</button>
+
+  <div class="parking-level">
+    <div class="parking-spot"
+         *ngFor="let spot of spots"
+         [class.occupied]="spot.reservation"
+         [class.free]="!spot.reservation"
+         (click)="!spot.reservation && reserveSpot(spot.id)">
+      {{spot.size}}
+    </div>
+  </div>
+</div>
