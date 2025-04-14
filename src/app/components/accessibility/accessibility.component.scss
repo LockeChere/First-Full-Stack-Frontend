@@ -1,0 +1,19 @@
+.accessibility-controls {
+    display: flex;
+    gap: 10px;
+    
+    button {
+      font-size: 16px;
+      padding: 5px 10px;
+      cursor: pointer;
+      border: none;
+      background-color: #2104ff;
+      color: rgb(255, 255, 255);
+      border-radius: 5px;
+      
+      &:hover {
+        background-color: #ffff20;
+      }
+    }
+  }
+  
