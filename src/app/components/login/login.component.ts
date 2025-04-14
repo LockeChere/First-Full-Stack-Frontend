@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import {FormsModule} from '@angular/forms';
@@ -15,7 +15,8 @@ export class LoginComponent {
   credentials = { email: '', password: '' };
   errorMessage = '';
 
-  constructor(private authService: AuthService, private router: Router) {}
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   onLogin() {
     this.authService.login(this.credentials).subscribe({

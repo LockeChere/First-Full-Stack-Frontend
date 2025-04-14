@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import {RouterLink} from '@angular/router';
+import {LoginComponent} from '../login/login.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-header',
@@ -10,5 +12,11 @@ import {RouterLink} from '@angular/router';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
+  constructor(private dialog: MatDialog) {}
 
+  openLogin() {
+    this.dialog.open(LoginComponent, {
+      width: '350px'
+    });
+  }
 }
