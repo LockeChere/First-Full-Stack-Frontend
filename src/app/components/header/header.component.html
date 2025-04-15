@@ -1,7 +1,10 @@
 <header>
-  <a routerLink="" [ngClass]="['material-symbols-outlined', 'aurebesh']">{{ 'HEADER.HOME' | translate }}</a>
-  <a routerLink="/login" class="login-btn" (click)="GoToLogIn()" [ngClass]="['material-symbols-outlined', 'aurebesh']">
-    <span>person</span>
+  <a routerLink="" class="nav-link" [ngClass]="[currentLanguage === 'gb' ? 'aurebesh' : '']">
+    <span class="material-symbols-outlined">home</span>
+    {{ 'HEADER.HOME' | translate }}
+  </a>
+  <a routerLink="/login" class="login-btn" (click)="GoToLogIn()" [ngClass]="[currentLanguage === 'gb' ? 'aurebesh' : '']">
+    <span class="material-symbols-outlined">person</span>
     {{ 'HEADER.ACCOUNT' | translate }}
   </a>
 
@@ -9,9 +12,9 @@
     <span>{{ currentLanguage.toUpperCase() }} ↓</span>
     <ul *ngIf="dropdown" class="dropdown-list">
       <li *ngFor="let lang of availableLanguages" (click)="switchLanguage(lang)">
-        <span *ngIf="lang === 'en'">🇬🇧 English</span>
-        <span *ngIf="lang === 'nl'">🇳🇱 Nederlands</span>
-        <span *ngIf="lang === 'gb'">🌌 Galactic Basic</span>
+        <span *ngIf="lang === 'en'">English</span>
+        <span *ngIf="lang === 'nl'">Nederlands</span>
+        <span *ngIf="lang === 'gb'">Galactic Basic</span>
       </li>
     </ul>
   </div>

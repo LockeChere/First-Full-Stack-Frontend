@@ -1,9 +1,12 @@
 import {Component, inject} from '@angular/core';
 import {DockService} from '../../services/dock-service.service';
+import {NgStyle} from '@angular/common';
 
 @Component({
   selector: 'app-hangar',
-  imports: [],
+  imports: [
+    NgStyle
+  ],
   templateUrl: './hangar.component.html',
   styleUrl: './hangar.component.scss'
 })

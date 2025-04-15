@@ -1,8 +1,17 @@
-<p>hangar works!</p>
-@for (dock of docks(); track dock.id) {
-  <button>
-    {{dock.id}}
-    {{dock.size}}
-    {{dock.maintenance}}
-  </button>
-}
+<div class="circle-container">
+  @for (dock of docks(); let i = $index; track dock.id) {
+    <button
+      class="dock-button"
+      [class.S]="dock.size === 'S'"
+      [class.M]="dock.size === 'M'"
+      [class.L]="dock.size === 'L'"
+      [ngStyle]="{
+        transform: 'rotate(' + (360 / docks().length * i) + 'deg) translate(160px) rotate(-' + (360 / docks().length * i) + 'deg)'
+      }"
+    >
+      {{dock.id}}<br>
+      {{dock.size}}<br>
+      {{dock.maintenance}}
+    </button>
+  }
+</div>

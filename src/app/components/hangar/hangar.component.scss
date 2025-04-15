@@ -1,0 +1,37 @@
+.circle-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  margin: auto;
+  background: radial-gradient(circle at center, #444 100px, #222 100px);
+}
+
+.dock-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(calc(360deg / var(--count) * var(--i)))
+  translate(160px)
+  rotate(calc(-360deg / var(--count) * var(--i)));
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  font-size: 10px;
+  border-radius: 5px;
+  border: none;
+  color: white;
+  font-weight: bold;
+}
+
+.dock-button.S {
+  background-color: gray;
+}
+
+.dock-button.M {
+  background-color: gray;
+}
+
+.dock-button.L {
+  background-color: gray;
+}

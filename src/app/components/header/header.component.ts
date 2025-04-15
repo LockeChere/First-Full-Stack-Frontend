@@ -1,7 +1,5 @@
 import {Component, inject} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
-import {LoginComponent} from '../login/login.component';
-import { MatDialog } from '@angular/material/dialog';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
 
@@ -22,7 +20,7 @@ export class HeaderComponent {
   currentLanguage = 'nl';
   dropdown = false;
 
-  constructor(private translate: TranslateService, private dialog: MatDialog) {
+  constructor(private translate: TranslateService) {
     const savedLang = localStorage.getItem('lang');
     this.currentLanguage = savedLang || 'nl';
     translate.use(this.currentLanguage);
