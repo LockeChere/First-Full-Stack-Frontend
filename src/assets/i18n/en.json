@@ -9,7 +9,14 @@
   "ACCOUNT": {
     "EMAIL": "E-mail",
     "PASSWORD": "Password",
-    "NO_ACCOUNT": "No account?, register here"
+    "NO_ACCOUNT": "No account?, register here",
+    "ROLE_USER": "User",
+    "ROLE_ADMIN": "Admin",
+    "DETAILS": "Details",
+    "VEHICLES": "Vehicles",
+    "RESERVATIONS": "Reservations",
+    "DETAILSTITLE": "Accountdetails",
+    "ROLE": "Role:"
   },
 
   "HANGAR": {

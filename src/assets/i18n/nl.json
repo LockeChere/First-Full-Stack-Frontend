@@ -9,7 +9,14 @@
   "ACCOUNT": {
     "EMAIL": "E-mail",
     "PASSWORD": "Wachtwoord",
-    "NO_ACCOUNT": "Nog geen account?, maak hier een account aan"
+    "NO_ACCOUNT": "Nog geen account?, maak hier een account aan",
+    "ROLE_USER": "Gebruiker",
+    "ROLE_ADMIN": "Beheerder",
+    "DETAILS": "Gegevens",
+    "VEHICLES": "Voertuigen",
+    "RESERVATIONS": "Reservaties",
+    "DETAILSTITLE": "Accountgegevens",
+    "ROLE": "Rol:"
   },
 
   "HANGAR": {

@@ -6,6 +6,7 @@ import {inject, Injector} from '@angular/core';
 import {AuthService} from './services/auth.service';
 import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard.component';
 import { AuthGuard } from './services/auth-guard.service';
+import {AccountComponent} from './components/account/account.component';
 import {AdminGuard} from './services/admin-guard.service';
 // import {RegisterComponent} from './components/register/register.component';
 
@@ -38,6 +39,9 @@ export const routes: Routes = [
   {
     path: 'login', canActivate: [canAccesLogin], component: LoginComponent
   },
+  {
+    path: 'account', component: AccountComponent
+  }
   // {
   //   path: 'register', component: RegisterComponent
   // }

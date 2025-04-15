@@ -46,6 +46,10 @@ export class HeaderComponent {
     this.router.navigate(['/login']);
   }
 
+  GoToAccount() {
+     this.router.navigate(['/account']);
+  }
+
   LogOut() {
     this.authService.logout();
   }

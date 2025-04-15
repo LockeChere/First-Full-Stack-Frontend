@@ -3,11 +3,19 @@
     <span class="material-symbols-outlined">home</span>
     {{ 'HEADER.HOME' | translate }}
   </a>
-  <a routerLink="/login" class="login-btn" (click)="GoToLogIn()">
+
+  @if (isLoggedIn()) {
+  <a routerLink="/account" class="account-btn" (click)="GoToAccount()">
     <span class="material-symbols-outlined">person</span>
     {{ 'HEADER.ACCOUNT' | translate }}
   </a>
-
+  }
+  @else {
+    <a routerLink="/login" class="account-btn" (click)="GoToLogIn()">
+      <span class="material-symbols-outlined">person</span>
+      {{ 'HEADER.ACCOUNT' | translate }}
+    </a>
+  }
   @if (isLoggedIn()) {
     <a class="nav-link" (click)="LogOut()">{{ 'HEADER.LOGOUT' | translate }}</a>
   }
