@@ -2,6 +2,13 @@
   "HEADER": {
     "HOME": "Thuispagina",
     "ACCOUNT": "Account",
-    "LANGUAGE": "Taal"
+    "LANGUAGE": "Taal",
+    "LOGOUT": "Log uit"
+  },
+
+  "ACCOUNT": {
+    "EMAIL": "E-mail",
+    "PASSWORD": "Wachtwoord",
+    "NO_ACCOUNT": "Nog geen account?, maak hier een account aan"
   }
 }

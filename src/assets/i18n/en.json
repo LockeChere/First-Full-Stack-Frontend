@@ -2,6 +2,13 @@
   "HEADER": {
     "HOME": "Home",
     "ACCOUNT": "Account",
-    "LANGUAGE": "Language"
+    "LANGUAGE": "Language",
+    "LOGOUT": "Log out"
+  },
+
+  "ACCOUNT": {
+    "EMAIL": "E-mail",
+    "PASSWORD": "Password",
+    "NO_ACCOUNT": "No account?, register here"
   }
 }

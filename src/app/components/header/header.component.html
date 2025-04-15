@@ -1,12 +1,16 @@
 <header>
-  <a routerLink="" class="nav-link" [ngClass]="[currentLanguage === 'gb' ? 'aurebesh' : '']">
+  <a routerLink="" class="nav-link">
     <span class="material-symbols-outlined">home</span>
     {{ 'HEADER.HOME' | translate }}
   </a>
-  <a routerLink="/login" class="login-btn" (click)="GoToLogIn()" [ngClass]="[currentLanguage === 'gb' ? 'aurebesh' : '']">
+  <a routerLink="/login" class="login-btn" (click)="GoToLogIn()">
     <span class="material-symbols-outlined">person</span>
     {{ 'HEADER.ACCOUNT' | translate }}
   </a>
+
+  @if (isLoggedIn()) {
+    <a class="nav-link" (click)="LogOut()">{{ 'HEADER.LOGOUT' | translate }}</a>
+  }
 
   <div class="dropdown" (click)="toggleDropdown()" tabindex="0" (blur)="closeDropdown()">
     <span>{{ currentLanguage.toUpperCase() }} ↓</span>

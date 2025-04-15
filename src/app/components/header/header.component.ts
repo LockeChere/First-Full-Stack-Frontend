@@ -2,6 +2,8 @@ import {Component, inject} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {AuthService} from '../../services/auth.service';
+import {ClassService} from '../../services/class.service';
 
 @Component({
   selector: 'app-header',
@@ -19,16 +21,26 @@ export class HeaderComponent {
   availableLanguages = ['nl', 'en', 'gb'];
   currentLanguage = 'nl';
   dropdown = false;
+  private translate = inject(TranslateService);
+  private router = inject(Router);
+  private authService = inject(AuthService);
+  private classService = inject(ClassService);
 
-  constructor(private translate: TranslateService) {
+  protected isLoggedIn = this.authService.isLoggedIn;
+
+  constructor() {
     const savedLang = localStorage.getItem('lang');
     this.currentLanguage = savedLang || 'nl';
-    translate.use(this.currentLanguage);
+    this.translate.use(this.currentLanguage);
   }
-  private router = inject(Router)
+
 
   GoToLogIn() {
     this.router.navigate(['/login']);
+  }
+
+  LogOut() {
+    this.authService.logout();
   }
 
   toggleDropdown() {
@@ -40,9 +52,15 @@ export class HeaderComponent {
   }
 
   switchLanguage(lang: string) {
-    this.currentLanguage = lang;
-    this.translate.use(lang);
-    localStorage.setItem('lang', lang);
-    this.dropdown = false;
+    if (lang === 'gb') {
+      this.classService.SetClassOfApp("aurebesh")
+    } else {
+      this.classService.RemoveClassOfApp("aurebesh")
+      this.currentLanguage = lang;
+      this.translate.use(lang);
+      localStorage.setItem('lang', lang);
+      this.dropdown = false;
+    }
+
   }
 }

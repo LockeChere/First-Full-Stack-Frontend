@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {DockService} from '../../services/dock-service.service';
+import {DockService} from '../../services/dock.service';
 import {NgStyle} from '@angular/common';
 
 @Component({

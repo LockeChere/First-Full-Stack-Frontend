@@ -1,7 +1,20 @@
 
+@font-face {
+  font-family: 'Aurebesh';
+  src: url('/assets/fonts/Aurebesh.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 body, html {
   height: 100%;
   width: 100%;
   margin: 0 !important;
   font-family: 'Arial', sans-serif;
+}
+
+.aurebesh {
+  font-family: 'Aurebesh', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
 }

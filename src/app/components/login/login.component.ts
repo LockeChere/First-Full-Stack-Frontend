@@ -1,14 +1,17 @@
 import {Component, inject} from '@angular/core';
 import { AuthService } from '../../services/auth.service';
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   imports: [
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    TranslatePipe,
+    RouterLink
   ],
   styleUrls: ['./login.component.scss']
 })
@@ -29,6 +32,7 @@ export class LoginComponent {
     this.authService.login(this.credentials).subscribe({
       next: (resData) => {
         this.authService.saveUserToLocalStorage(resData);
+        this.authService.isLoggedIn.set(true);
         this.router.navigate(['/']);
       },
       error: () => {

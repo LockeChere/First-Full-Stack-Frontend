@@ -2,12 +2,7 @@
   z-index: 2;
 }
 
-@font-face {
-  font-family: 'Aurebesh';
-  src: url('/assets/fonts/Aurebesh.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-}
+
 
 header {
   display: flex;
@@ -46,10 +41,4 @@ header {
       }
     }
   }
-}
-
-.aurebesh {
-  font-family: 'Aurebesh', sans-serif;
-  font-size: 1.5rem;
-  letter-spacing: 2px;
 }
