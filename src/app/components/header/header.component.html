@@ -13,9 +13,9 @@
   }
 
 
-  <div *ngIf="isLoggedIn() && isAdmin" class="admin-btn" routerLink="/admin-dashboard">
+  <a *ngIf="isLoggedIn() && isAdmin" class="admin-btn" routerLink="/admin-dashboard">
     <mat-icon>admin_panel_settings</mat-icon>
-  </div>
+  </a>
   
   <div class="dropdown" [class.open]="dropdown" (click)="toggleDropdown()" tabindex="0" (blur)="closeDropdown()">
     <span>{{ currentLanguage.toUpperCase() }} ↓</span>
