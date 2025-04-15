@@ -12,10 +12,11 @@
     <a class="nav-link" (click)="LogOut()">{{ 'HEADER.LOGOUT' | translate }}</a>
   }
 
-
-  <a *ngIf="isLoggedIn() && isAdmin" class="admin-btn" routerLink="/admin-dashboard">
-    <mat-icon>admin_panel_settings</mat-icon>
-  </a>
+  @if (isLoggedIn() && isAdmin()) {
+    <a class="admin-btn" routerLink="/admin-dashboard">
+      <mat-icon>admin_panel_settings</mat-icon>
+    </a>
+  }
 
   <div class="dropdown" [class.open]="dropdown" (click)="toggleDropdown()" tabindex="0" (blur)="closeDropdown()">
     <span>{{ currentLanguage.toUpperCase() }} ↓</span>

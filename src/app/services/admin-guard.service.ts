@@ -1,32 +1,24 @@
-import { Injectable, Injector } from '@angular/core';
+import {computed, Injectable, Injector} from '@angular/core';
 import { AuthService } from './auth.service';
-import { ActivatedRouteSnapshot, CanActivate, Router } from '@angular/router';
+import {ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot} from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AdminGuard implements CanActivate {
-  constructor(
-    private authService: AuthService,
-    private router: Router,
-    private injector: Injector
-  ) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
-  canActivate(route: ActivatedRouteSnapshot): boolean {
-    const onAuthRequired = route.data['onAuthRequired'];
+  canActivate(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): boolean {
     const user = this.authService.currentUser;
-
-    if (user) {
+    const isAdmin = computed(() => this.authService.isAdminSignal());;
+    if (isAdmin()) {
       return true;
+    } else {
+      this.router.navigate(['']);
+      return false;
     }
-
-    if (onAuthRequired) {
-      onAuthRequired(this.authService, this.injector);
-    }
-
-    //Als iemand geen admin is, ga door naar het login scherm.. kan aangepast worden
-
-    this.router.navigate(['/login']);
-    return false;
   }
 }

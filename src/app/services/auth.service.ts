@@ -15,6 +15,7 @@ export class AuthService {
   private destroyRef = inject(DestroyRef);
   public currentUser?: User;
   public isLoggedIn = signal(false);
+  public isAdmin = signal(false);
 
   constructor(private http: HttpClient, private router: Router) {
     const userData = localStorage.getItem('currentUser');
@@ -41,16 +42,25 @@ export class AuthService {
     localStorage.setItem('currentUser', JSON.stringify(user));
   }
 
-  checkRoleOnBackend() {
-    const subscription= this.http
-      .post<string>(this.apiUrl + '/user', {token: this.currentUser?.token})
+  checkRoleOnBackend(token?: string ) {
+    let userRole = ""
+    if (token == null) {
+      token = this.currentUser?.token;
+    }
 
-    return subscription;
+    const subscription= this.http
+      .post<{ role: string }>(this.apiUrl + '/user/role', token).subscribe({
+        next: (resData) => {
+          userRole = resData.role;
+          this.isAdmin.set(userRole === "ROLE_ADMIN");
+        }
+      });
   }
 
   logout() {
     localStorage.removeItem('currentUser');
     this.isLoggedIn.set(false);
+    this.isAdmin.set(false);
     this.router.navigate(['/login']);
   }
 
@@ -58,10 +68,8 @@ export class AuthService {
     return this.currentUser?.token
   }
 
-  getRole(): string | null {
-    const user = JSON.parse(this.storage.getItem('currentUser') || '{}');
-    console.log("User uit storage:", user.email + " " + user.role);
-    return user ? user.role : null;
+  get isAdminSignal() {
+    return this.isAdmin;
   }
 
 

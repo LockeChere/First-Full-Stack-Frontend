@@ -12,8 +12,8 @@ export class AuthGuard implements CanActivate {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): boolean {
-    const user = this.authService.currentUser; 
-  
+    const user = this.authService.currentUser;
+
     if (user) {
       return true;
     } else {

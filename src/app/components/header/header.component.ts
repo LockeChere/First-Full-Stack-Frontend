@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, computed, inject} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {NgForOf, NgIf} from '@angular/common';
@@ -27,27 +27,18 @@ export class HeaderComponent {
   private router = inject(Router);
   private authService = inject(AuthService);
   private classService = inject(ClassService);
-  protected isAdmin = false;
+  protected isAdmin = computed(() => this.authService.isAdminSignal());
 
   protected isLoggedIn = this.authService.isLoggedIn;
-
-   checkIsAdmin() {
-    let userRole = "";
-    this.authService.checkRoleOnBackend().subscribe({
-      next: (resData) => {
-        userRole = resData;
-        this.isAdmin = userRole === "ROLE_ADMIN";
-      }
-    });
-  }
 
   constructor() {
     const savedLang = localStorage.getItem('lang');
     this.currentLanguage = savedLang || 'nl';
     this.translate.use(this.currentLanguage);
     if (this.isLoggedIn()) {
-      this.checkIsAdmin();
+      this.authService.checkRoleOnBackend();
     }
+
   }
 
 

@@ -33,6 +33,7 @@ export class LoginComponent {
       next: (resData) => {
         this.authService.saveUserToLocalStorage(resData);
         this.authService.isLoggedIn.set(true);
+        this.authService.checkRoleOnBackend(resData.token);
         this.router.navigate(['/']);
       },
       error: () => {
