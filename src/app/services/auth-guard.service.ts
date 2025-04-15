@@ -1,28 +1,24 @@
 import { Injectable, Injector } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from './auth.service';
-import { map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
-export class AdminGuard implements CanActivate {
-  constructor(private authService: AuthService, private injector: Injector) {}
+export class AuthGuard implements CanActivate {
+  constructor(private authService: AuthService, private router: Router) {}
 
-  canActivate(route: ActivatedRouteSnapshot): Observable<boolean> {
-    const onAuthRequired = route.data['onAuthRequired'];
-
-    return this.authService.currentUser.pipe(
-      map(user => {
-        if (user && user.role === 'ROLE_ADMIN') {  
-          return true; 
-        }
-
-        if (onAuthRequired) {
-          onAuthRequired(this.authService, this.injector); 
-        }
-        return false;
-      })
-    );
+  canActivate(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): boolean {
+    const user = this.authService.currentUser; 
+  
+    if (user) {
+      return true;
+    } else {
+      this.router.navigate(['/login']);
+      return false;
+    }
   }
 }

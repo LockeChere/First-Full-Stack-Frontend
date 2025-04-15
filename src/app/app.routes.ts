@@ -2,8 +2,10 @@ import {CanMatchFn, RedirectCommand, Router, Routes} from '@angular/router';
 import {AccessibilityComponent} from './components/accessibility/accessibility.component';
 import {HangarComponent} from './components/hangar/hangar.component';
 import {LoginComponent} from './components/login/login.component';
-import {inject} from '@angular/core';
+import {inject, Injector} from '@angular/core';
 import {AuthService} from './services/auth.service';
+import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard.component';
+import { AuthGuard } from './services/auth-guard.service';
 // import {RegisterComponent} from './components/register/register.component';
 
 const canAccesLogin: CanMatchFn =(route, segments) => {
@@ -15,8 +17,18 @@ const canAccesLogin: CanMatchFn =(route, segments) => {
   return new RedirectCommand(router.parseUrl(""));
 }
 
+function sendToLoginPage(authService: AuthService, injector: Injector) {
+  const router = injector.get(Router);
+  router.navigate(['/login']);
+}
 
 export const routes: Routes = [
+  {
+    path: 'admin-dashboard',
+    component: AdminDashboardComponent,
+    canActivate: [AuthGuard],
+    data: { onAuthRequired: sendToLoginPage },
+  },
   {
     path: '', component: HangarComponent
   },

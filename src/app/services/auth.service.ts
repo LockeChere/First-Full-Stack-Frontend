@@ -49,4 +49,10 @@ export class AuthService {
     return this.currentUser?.token
   }
 
+  getRole(): string | null {
+    const user = JSON.parse(this.storage.getItem('currentUser') || '{}');
+    console.log("User uit storage:", user.email + " " + user.role); 
+    return user ? user.role : null;
+  }
+
 }
