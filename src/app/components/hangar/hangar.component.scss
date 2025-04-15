@@ -7,7 +7,7 @@
 
 .circle-container {
   position: relative;
-  width: 28vw;
+  width: 45vw;
   height: 28vw;
   margin: 80px auto;
   aspect-ratio: 1;
@@ -37,14 +37,11 @@
   z-index: 1;
 }
 
+
 .dock-button {
   position: absolute;
-  top: 45%;
-  left: 45%;
-  transform:
-    rotate(var(--angle))
-    translateX(13rem)
-    rotate(var(--angle-negative));
+  top: 50%;
+  left: 50%;
   transform-origin: center;
   background-color: #085c78;
   color: white;
@@ -61,20 +58,20 @@
 
 .dock-button.S {
   background-color: #1f6ea9;
-  width: 50px;
-  height: 35px;
+  width: 2.5rem;
+  height: 4rem;
 }
 
 .dock-button.M {
   background-color: #278db2;
-  width: 50px;
-  height: 50px;
+  width: 2.5rem;
+  height: 5rem;
 }
 
 .dock-button.L {
   background-color: #1f5674;
-  width: 50px;
-  height: 75px;
+  width: 3rem;
+  height: 6rem;
 }
 
 .level-selector {
