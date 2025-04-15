@@ -8,6 +8,8 @@
 .circle-container {
   position: relative;
   width: 28vw;
+  height: 28vw;
+  margin: 80px auto;
   aspect-ratio: 1;
   background-color: #a16313;
   border-radius: 50%;
@@ -49,10 +51,11 @@
   font-weight: bold;
   border: 1px solid black;
   border-radius: 4px;
-  z-index: 2;
+  z-index: 999;
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
 }
 
 
@@ -72,4 +75,26 @@
   background-color: #1f5674;
   width: 50px;
   height: 75px;
+}
+
+.level-selector {
+  position: absolute;
+  top: 30rem;
+  left: 75rem;
+  background: rgb(232, 170, 90);
+  padding: 10px;
+  border-radius: 8px;
+
+  label {
+    font-weight: bold;
+    margin-right: 10px;
+  }
+
+  select {
+    padding: 6px 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    background-color: #f9f9f9;
+  }
 }

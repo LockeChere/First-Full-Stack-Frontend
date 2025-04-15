@@ -2,8 +2,8 @@
   <section class="circle-container">
     <div class="inner-circle-bg"></div>
     <div class="inner-circle"></div>
-    @for (dock of dockPositions; let i = $index; track dock.id) {
       <button
+        *ngFor="let dock of dockPositions; trackBy: dockTrackBy"
         class="dock-button"
         [class.S]="dock.size === 'S'"
         [class.M]="dock.size === 'M'"
@@ -16,6 +16,14 @@
         {{dock.id}}
         {{dock.size}}
       </button>
-    }
   </section>
+
+  <div class="level-selector">
+    <label for="levelSelect">
+      {{ 'HANGAR.LEVEL' | translate }}
+    </label>
+    <select id="levelSelect" [(ngModel)]="selectedLevel" (change)="onLevelChange()">
+      <option *ngFor="let level of levels" [ngValue]="level">{{ level }}</option>
+    </select>
+  </div>
 </main>

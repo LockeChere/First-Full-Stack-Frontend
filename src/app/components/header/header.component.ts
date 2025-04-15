@@ -1,7 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
-import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {NgForOf, NgIf} from '@angular/common';
 import {AuthService} from '../../services/auth.service';
 import {ClassService} from '../../services/class.service';
 
@@ -12,7 +12,6 @@ import {ClassService} from '../../services/class.service';
     NgForOf,
     NgIf,
     TranslatePipe,
-    NgClass
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
