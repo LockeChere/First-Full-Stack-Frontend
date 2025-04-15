@@ -10,5 +10,9 @@
     "EMAIL": "E-mail",
     "PASSWORD": "Password",
     "NO_ACCOUNT": "No account?, register here"
+  },
+
+  "HANGAR": {
+    "LEVEL": "Level"
   }
 }

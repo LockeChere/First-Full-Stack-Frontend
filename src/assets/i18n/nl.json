@@ -10,5 +10,9 @@
     "EMAIL": "E-mail",
     "PASSWORD": "Wachtwoord",
     "NO_ACCOUNT": "Nog geen account?, maak hier een account aan"
+  },
+
+  "HANGAR": {
+    "LEVEL": "Niveau"
   }
 }

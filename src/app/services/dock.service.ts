@@ -1,5 +1,7 @@
-import {Injectable, signal} from '@angular/core';
+import {DestroyRef, inject, Injectable, signal} from '@angular/core';
 import {Dock} from '../models/dock.model';
+import {HttpClient} from '@angular/common/http';
+import {environment} from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -7,21 +9,25 @@ import {Dock} from '../models/dock.model';
 
 export class DockService {
   private docks = signal<Dock[]>([]);
+  private httpClient = inject(HttpClient);
+  private destroyRef = inject(DestroyRef);
+  private apiUrl = environment.apiUrl;
 
   constructor() {
-    let testDocks: Dock[] = [];
-    for (let i = 0; i < 10; i++) {
-      let newDock: Dock = {
-        id: i,
-        size: "M",
-        maintenance: false
-      }
-      testDocks.push(newDock);
-    }
-    this.docks.set(testDocks);
+    const subscription = this.httpClient
+      .get<Dock[]>(this.apiUrl + '/docks')
+      .subscribe({
+        next: (resData) => {
+          this.docks.set(resData);
+        }
+      });
+
+    this.destroyRef.onDestroy(() => {
+      subscription.unsubscribe();
+    });
   }
 
-  public getDocks() {
+  get getDocks() {
     return this.docks;
   }
 }
