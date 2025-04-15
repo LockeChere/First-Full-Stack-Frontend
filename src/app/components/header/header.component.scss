@@ -1,3 +1,7 @@
+:host{
+  z-index: 2;
+}
+
 header {
   display: flex;
   justify-content: space-between;
@@ -5,6 +9,7 @@ header {
   padding: 10px 20px;
   color: white;
   background: transparent;
+
 
   a {
     color: white;

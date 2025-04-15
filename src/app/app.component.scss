@@ -1,3 +1,5 @@
+
+
 .app-background {
   background-image: url('/assets/images/challengeweek_bg.png');
   background-size: cover;
@@ -8,4 +10,8 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+}
+
+main {
+  color: white;
 }

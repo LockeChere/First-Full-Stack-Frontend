@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import {AccessibilityComponent} from './components/accessibility/accessibility.component';
 import {HangarComponent} from './components/hangar/hangar.component';
+import {LoginComponent} from './components/login/login.component';
 
 export const routes: Routes = [
   {
@@ -9,4 +10,7 @@ export const routes: Routes = [
   {
     path: 'accessiblity-test', component: AccessibilityComponent
   },
+  {
+    path: 'login', component: LoginComponent
+  }
 ];
