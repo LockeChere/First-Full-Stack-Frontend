@@ -55,4 +55,10 @@ export class AuthService {
     return user ? user.role : null;
   }
 
+  isAdmin(): boolean {
+    const role = this.getRole();
+    console.log('Role of user in the IsAdmin function:', role); 
+    return role === 'ROLE_ADMIN';
+  }
+
 }

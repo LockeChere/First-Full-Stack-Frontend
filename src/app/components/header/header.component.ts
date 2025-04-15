@@ -27,6 +27,7 @@ export class HeaderComponent {
   private classService = inject(ClassService);
 
   protected isLoggedIn = this.authService.isLoggedIn;
+  protected isAdmin = this.authService.isAdmin;
 
   constructor() {
     const savedLang = localStorage.getItem('lang');
