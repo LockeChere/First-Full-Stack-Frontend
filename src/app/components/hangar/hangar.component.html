@@ -1,17 +1,21 @@
-<div class="circle-container">
-  @for (dock of docks(); let i = $index; track dock.id) {
-    <button
-      class="dock-button"
-      [class.S]="dock.size === 'S'"
-      [class.M]="dock.size === 'M'"
-      [class.L]="dock.size === 'L'"
-      [ngStyle]="{
-        transform: 'rotate(' + (360 / docks().length * i) + 'deg) translate(160px) rotate(-' + (360 / docks().length * i) + 'deg)'
-      }"
-    >
-      {{dock.id}}<br>
-      {{dock.size}}<br>
-      {{dock.maintenance}}
-    </button>
-  }
-</div>
+<main class="hangar-wrapper">
+  <section class="circle-container">
+    <div class="inner-circle-bg"></div>
+    <div class="inner-circle"></div>
+    @for (dock of dockPositions; let i = $index; track dock.id) {
+      <button
+        class="dock-button"
+        [class.S]="dock.size === 'S'"
+        [class.M]="dock.size === 'M'"
+        [class.L]="dock.size === 'L'"
+        [ngStyle]="{
+          '--angle': dock.angle + 'deg',
+          '--angle-negative': (-dock.angle) + 'deg'
+        }"
+      >
+        {{dock.id}}
+        {{dock.size}}
+      </button>
+    }
+  </section>
+</main>

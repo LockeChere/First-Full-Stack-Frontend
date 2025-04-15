@@ -1,37 +1,75 @@
+.hangar-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
 .circle-container {
   position: relative;
-  width: 400px;
-  height: 400px;
+  width: 28vw;
+  aspect-ratio: 1;
+  background-color: #a16313;
   border-radius: 50%;
-  margin: auto;
-  background: radial-gradient(circle at center, #444 100px, #222 100px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.inner-circle-bg {
+  position: absolute;
+  width: 55%;
+  height: 55%;
+  background-color: #e8aa5a;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.inner-circle {
+  position: absolute;
+  width: 55%;
+  height: 55%;
+  background: url("/assets/images/chewbacca.png");
+  background-size: contain;
+  border-radius: 50%;
+  z-index: 1;
 }
 
 .dock-button {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: rotate(calc(360deg / var(--count) * var(--i)))
-  translate(160px)
-  rotate(calc(-360deg / var(--count) * var(--i)));
-  width: 50px;
-  height: 50px;
-  text-align: center;
-  font-size: 10px;
-  border-radius: 5px;
-  border: none;
+  top: 45%;
+  left: 45%;
+  transform:
+    rotate(var(--angle))
+    translateX(13rem)
+    rotate(var(--angle-negative));
+  transform-origin: center;
+  background-color: #085c78;
   color: white;
   font-weight: bold;
+  border: 1px solid black;
+  border-radius: 4px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
+
 .dock-button.S {
-  background-color: gray;
+  background-color: #1f6ea9;
+  width: 50px;
+  height: 35px;
 }
 
 .dock-button.M {
-  background-color: gray;
+  background-color: #278db2;
+  width: 50px;
+  height: 50px;
 }
 
 .dock-button.L {
-  background-color: gray;
+  background-color: #1f5674;
+  width: 50px;
+  height: 75px;
 }
