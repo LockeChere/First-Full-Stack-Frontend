@@ -29,6 +29,11 @@ header {
       font-size: 20px;
     }
 
+    .admin-btn mat-icon {
+      font-size: 32px; 
+      color: #333;
+    }
+
     &:hover {
       transition: background-color 0.2s ease;
       background-color: rgba(255, 255, 255, 0.2);
@@ -87,4 +92,5 @@ header {
   opacity: 1;
   pointer-events: auto;
 }
+
 

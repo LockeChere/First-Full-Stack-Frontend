@@ -4,6 +4,7 @@ import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {NgForOf, NgIf} from '@angular/common';
 import {AuthService} from '../../services/auth.service';
 import {ClassService} from '../../services/class.service';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-header',
@@ -12,6 +13,7 @@ import {ClassService} from '../../services/class.service';
     NgForOf,
     NgIf,
     TranslatePipe,
+    MatIconModule, 
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'

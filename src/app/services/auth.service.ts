@@ -54,11 +54,11 @@ export class AuthService {
     console.log("User uit storage:", user.email + " " + user.role); 
     return user ? user.role : null;
   }
+  
 
-  isAdmin(): boolean {
-    const role = this.getRole();
-    console.log('Role of user in the IsAdmin function:', role); 
-    return role === 'ROLE_ADMIN';
+  get isAdmin(): boolean {
+    const user = JSON.parse(this.storage.getItem('currentUser') || '{}');
+    return user?.role === 'ROLE_ADMIN';
   }
 
 }
