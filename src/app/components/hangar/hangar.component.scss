@@ -37,7 +37,6 @@
   z-index: 1;
 }
 
-
 .dock-button {
   position: absolute;
   top: 50%;
@@ -72,26 +71,4 @@
   background-color: #1f5674;
   width: 3rem;
   height: 6rem;
-}
-
-.level-selector {
-  position: absolute;
-  top: 30rem;
-  left: 75rem;
-  background: rgb(232, 170, 90);
-  padding: 10px;
-  border-radius: 8px;
-
-  label {
-    font-weight: bold;
-    margin-right: 10px;
-  }
-
-  select {
-    padding: 6px 10px;
-    font-size: 16px;
-    border-radius: 6px;
-    border: 1px solid #aaa;
-    background-color: #f9f9f9;
-  }
 }
