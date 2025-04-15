@@ -12,7 +12,7 @@
     <a class="nav-link" (click)="LogOut()">{{ 'HEADER.LOGOUT' | translate }}</a>
   }
 
-  <div class="dropdown" (click)="toggleDropdown()" tabindex="0" (blur)="closeDropdown()">
+  <div class="dropdown" [class.open]="dropdown" (click)="toggleDropdown()" tabindex="0" (blur)="closeDropdown()">
     <span>{{ currentLanguage.toUpperCase() }} ↓</span>
     <ul *ngIf="dropdown" class="dropdown-list">
       <li *ngFor="let lang of availableLanguages" (click)="switchLanguage(lang)">
