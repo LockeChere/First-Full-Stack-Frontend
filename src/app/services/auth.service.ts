@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import {BehaviorSubject, Observable, tap} from 'rxjs';
+import { map, Observable, tap} from 'rxjs';
 import { User } from '../models/user.model';
 import { environment } from '../../environments/environment';
 import { Router } from '@angular/router';
@@ -60,5 +60,6 @@ export class AuthService {
     const user = JSON.parse(this.storage.getItem('currentUser') || '{}');
     return user?.role === 'ROLE_ADMIN';
   }
+
 
 }

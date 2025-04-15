@@ -5,6 +5,7 @@ import {NgForOf, NgIf} from '@angular/common';
 import {AuthService} from '../../services/auth.service';
 import {ClassService} from '../../services/class.service';
 import { MatIconModule } from '@angular/material/icon';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-header',
@@ -28,7 +29,10 @@ export class HeaderComponent {
   private classService = inject(ClassService);
 
   protected isLoggedIn = this.authService.isLoggedIn;
-  protected isAdmin = this.authService.isAdmin;
+
+  get isAdmin() {
+    return this.authService.isAdmin;
+  }
 
   constructor() {
     const savedLang = localStorage.getItem('lang');
