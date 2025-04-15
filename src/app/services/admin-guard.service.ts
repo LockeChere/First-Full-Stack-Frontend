@@ -13,7 +13,7 @@ export class AdminGuard implements CanActivate {
     state: RouterStateSnapshot
   ): boolean {
     const user = this.authService.currentUser;
-    const isAdmin = computed(() => this.authService.isAdminSignal());;
+    const isAdmin = computed(() => this.authService.isAdminSignal());
     if (isAdmin()) {
       return true;
     } else {
