@@ -15,8 +15,8 @@ export class AuthService {
   public currentUser: Observable<any>;
 
   constructor(private http: HttpClient, private router: Router) {
-    const userData = sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser');
-    let parsedUser = userData ? JSON.parse(userData) : null;
+    const userData = localStorage.getItem('currentUser');
+    const parsedUser = userData ? JSON.parse(userData) : null;
     
     this.currentUserSubject = new BehaviorSubject<any>(parsedUser);
     this.currentUser = this.currentUserSubject.asObservable();
