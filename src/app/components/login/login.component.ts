@@ -1,27 +1,34 @@
 import {Component, inject} from '@angular/core';
 import { AuthService } from '../../services/auth.service';
-import {Router, RouterLink} from '@angular/router';
-import {FormsModule} from '@angular/forms';
+import { Router } from '@angular/router';
+import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   imports: [
     FormsModule,
-    RouterLink
+    ReactiveFormsModule
   ],
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent {
-  credentials = { email: '', password: '' };
-  errorMessage = '';
+  protected loginForm = new FormGroup({
+    "email": new FormControl("",[ Validators.required, Validators.email]),
+    "password": new FormControl("", [Validators.required, Validators.minLength(6)]),
+  });
+
+  private credentials = { email: '', password: '' };
+  protected errorMessage = '';
 
   private authService = inject(AuthService);
   private router = inject(Router);
 
   onLogin() {
+    this.credentials = { email: this.loginForm.value.email!, password: this.loginForm.value.password! };
     this.authService.login(this.credentials).subscribe({
-      next: () => {
+      next: (resData) => {
+        this.authService.saveUserToLocalStorage(resData);
         this.router.navigate(['/']);
       },
       error: () => {
