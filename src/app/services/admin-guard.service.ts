@@ -14,19 +14,19 @@ export class AdminGuard implements CanActivate {
 
   canActivate(route: ActivatedRouteSnapshot): boolean {
     const onAuthRequired = route.data['onAuthRequired'];
-    const user = this.authService.currentUser;  
+    const user = this.authService.currentUser;
 
-    if (user && user.role === 'ROLE_ADMIN') {
-      return true;  
+    if (user) {
+      return true;
     }
 
     if (onAuthRequired) {
-      onAuthRequired(this.authService, this.injector);  
+      onAuthRequired(this.authService, this.injector);
     }
 
     //Als iemand geen admin is, ga door naar het login scherm.. kan aangepast worden
-    
-    this.router.navigate(['/login']); 
+
+    this.router.navigate(['/login']);
     return false;
   }
 }

@@ -14,7 +14,7 @@ import { Observable } from 'rxjs';
     NgForOf,
     NgIf,
     TranslatePipe,
-    MatIconModule, 
+    MatIconModule,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
@@ -27,17 +27,27 @@ export class HeaderComponent {
   private router = inject(Router);
   private authService = inject(AuthService);
   private classService = inject(ClassService);
+  protected isAdmin = false;
 
   protected isLoggedIn = this.authService.isLoggedIn;
 
-  get isAdmin() {
-    return this.authService.isAdmin;
+   checkIsAdmin() {
+    let userRole = "";
+    this.authService.checkRoleOnBackend().subscribe({
+      next: (resData) => {
+        userRole = resData;
+        this.isAdmin = userRole === "ROLE_ADMIN";
+      }
+    });
   }
 
   constructor() {
     const savedLang = localStorage.getItem('lang');
     this.currentLanguage = savedLang || 'nl';
     this.translate.use(this.currentLanguage);
+    if (this.isLoggedIn()) {
+      this.checkIsAdmin();
+    }
   }
 
 
