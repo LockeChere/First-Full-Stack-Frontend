@@ -1,4 +1,4 @@
-import {Component, effect, EventEmitter, inject, OnInit} from '@angular/core';
+import {Component, effect, inject} from '@angular/core';
 import {DockService} from '../../services/dock.service';
 import {NgStyle} from '@angular/common';
 import {Dock} from '../../models/dock.model';
