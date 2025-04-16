@@ -38,10 +38,6 @@ export class CreateShipComponent {
       shipTypeId: this.shipForm.value.shipTypeId
     }
     console.log('Product JSON:', JSON.stringify(newShip));
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',  
-      'Authorization': 'Bearer ' + this.authService.getToken  
-    });
 
     this.shipService.addShip(newShip).subscribe(
       () => {
