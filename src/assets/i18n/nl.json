@@ -38,5 +38,15 @@
     "LEVEL": "Niveau",
     "true": "Buiten gebruik",
     "false": "Operationeel"
+  },
+
+  "CREATE": {
+    "DANGEROUSWARE": "Bevat gevaarlijke goederen",
+    "MILITARY": "Militair",
+    "NONMIL": "Normaal",
+    "SMALL":"Klein",
+    "MEDIUM":"Gemiddeld",
+    "LARGE": "Groot",
+    "ADDSHIP": "Schip Toevoegen"
   }
 }

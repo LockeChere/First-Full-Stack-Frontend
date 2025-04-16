@@ -1,11 +1,21 @@
 <form *ngIf="!editingShip" [formGroup]="shipForm" (ngSubmit)="addShip()">
-    <input formControlName="shipTypeId" placeholder="Ship Type ID" required>
-    <input formControlName="size" placeholder="Size" required>
+  <label for="shipTypeId">{{ 'ACCOUNT.SHIPTYPE' | translate }}</label>
+  <select formControlName="shipTypeId" id="shipTypeId" required>
+    <option value="1">{{ 'CREATE.MILITARY' | translate }}</option>
+    <option value="2">{{ 'CREATE.NONMIL' | translate }}</option>
+  </select>
+    <label for="size">{{ 'ACCOUNT.SHIPSIZE' | translate }}</label>
+    <select formControlName="size" id="size" required>
+      <option value="SMALL">{{ 'CREATE.SMALL' | translate }}</option>
+      <option value="MEDIUM">{{ 'CREATE.MEDIUM' | translate }}</option>
+      <option value="LARGE">{{ 'CREATE.LARGE' | translate }}</option>
+    </select>
+    <label for="imgUrl">Image URL</label>
     <input formControlName="imgUrl" placeholder="Image URL">
       
     <label>
-      Carrying Dangerous Goods?:
+      {{ 'CREATE.DANGEROUSWARE' | translate }}
       <input formControlName="carryingDangerous" type="checkbox">
     </label>  
-    <button type="submit">Add Ship</button>
+    <button type="submit">{{ 'CREATE.ADDSHIP' | translate }}</button>
   </form>

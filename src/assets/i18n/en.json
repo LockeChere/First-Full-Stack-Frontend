@@ -38,5 +38,14 @@
     "LEVEL": "Level",
     "true": "On Maintenance",
     "false": "Operational"
+  },
+  "CREATE": {
+    "DANGEROUSWARE": "Contains dangerous goods",
+    "MILITARY": "Military",
+    "NONMIL": "Non-military",
+    "SMALL":"Small",
+    "MEDIUM":"Medium",
+    "LARGE": "Large",
+    "ADDSHIP": "Add Ship"
   }
 }

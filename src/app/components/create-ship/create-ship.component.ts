@@ -6,10 +6,11 @@ import { HttpHeaders } from '@angular/common/http';
 import { AuthService } from '../../services/auth.service';
 import { ShipService } from '../../services/ship.service';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-create-ship',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, TranslateModule],
   templateUrl: './create-ship.component.html',
   styleUrl: './create-ship.component.scss'
 })
