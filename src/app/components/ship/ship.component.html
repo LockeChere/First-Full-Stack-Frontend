@@ -1,0 +1,14 @@
+<h3>{{ 'ACCOUNT.VEHICLES' | translate }}</h3>
+
+<div *ngIf="ships.length > 0; else noShips">
+  <div *ngFor="let ship of ships" class="ship-card">
+    <p><strong>{{ 'ACCOUNT.SHIP' | translate }}</strong> {{ ship.id }}</p>
+    <p><strong>{{ 'ACCOUNT.SHIPSIZE' | translate }}</strong> {{ ship.size }}</p>
+    <p><strong>{{ 'ACCOUNT.SHIPTYPE' | translate }}</strong> {{ ship.type }}</p>
+    <img [src]="getShipImageUrl(ship)" alt="ship_img" />
+  </div>
+</div>
+
+<ng-template #noShips>
+  <p>Geen schepen gevonden.</p>
+</ng-template>
