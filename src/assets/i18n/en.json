@@ -9,7 +9,7 @@
   "ACCOUNT": {
     "EMAIL": "E-mail",
     "PASSWORD": "Password",
-    "NO_ACCOUNT": "No account?, register here",
+    "NO_ACCOUNT": "No account? Register here",
     "ROLE_USER": "User",
     "ROLE_ADMIN": "Admin",
     "DETAILBTN": "Details",
@@ -27,12 +27,16 @@
     "SHIP": "Ship:",
     "SHIPSIZE": "Ship size:",
     "SHIPTYPE": "Ship type:",
-    "HISTORY": "History"
+    "HISTORY": "History",
+    "NOSHIPS": "No ships found",
+    "NOUSER": "No user found",
+    "VEHICLES": "My Ships",
+    "ACTIVERESERVE": "Active Reservations"
   },
 
   "HANGAR": {
     "LEVEL": "Level",
-    "true": "on maintenance",
-    "false": "operational"
+    "true": "On Maintenance",
+    "false": "Operational"
   }
 }

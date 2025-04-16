@@ -6,6 +6,8 @@ import {NgIf} from '@angular/common';
 import {TranslatePipe} from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import translate from 'translate';
+import { ShipComponent } from '../ship/ship.component';
+import { MyReservationComponent } from "../my-reservation/my-reservation.component";
 
 
 @Component({
@@ -13,8 +15,10 @@ import translate from 'translate';
   templateUrl: './account.component.html',
   imports: [
     NgIf,
-    TranslatePipe
-  ],
+    TranslatePipe,
+    ShipComponent,
+    MyReservationComponent
+],
   styleUrls: ['./account.component.scss']
 })
 export class AccountComponent {

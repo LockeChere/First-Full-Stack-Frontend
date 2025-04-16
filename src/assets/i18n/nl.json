@@ -15,7 +15,7 @@
     "DETAILBTN": "Gegevens",
     "SHIPBTN": "Schepen",
     "RESERVATIONBTN": "Reserveringen",
-    "REGISTERSHIPBTN": "Registreer jouw schip",
+    "REGISTERSHIPBTN": "Schip toevoegen",
     "DETAILS": "Gegevens",
     "SHIPS": "Schepen",
     "RESERVATIONS": "Reserveringen",
@@ -27,12 +27,16 @@
     "SHIP": "Schip:",
     "SHIPSIZE": "Schip grootte:",
     "SHIPTYPE": "Schip type:",
-    "HISTORY": "History"
+    "HISTORY": "Geschiedenis",
+    "NOSHIPS": "Geen schepen gevonden",
+    "NOUSER": "Geen gebruiker gevonden",
+    "VEHICLES": "Mijn Schepen",
+    "ACTIVERESERVE": "Actieve Reserveringen"
   },
 
   "HANGAR": {
     "LEVEL": "Niveau",
-    "true": "buiten gebruik",
-    "false": "operationeel"
+    "true": "Buiten gebruik",
+    "false": "Operationeel"
   }
 }
