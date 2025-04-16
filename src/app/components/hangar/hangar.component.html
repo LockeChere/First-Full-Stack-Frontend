@@ -8,7 +8,8 @@
         [class.S]="dock.size === 'SMALL'"
         [class.M]="dock.size === 'MEDIUM'"
         [class.L]="dock.size === 'LARGE'"
-        [ngStyle]="getItemStyle(dock.id, docks.length)">
+        [ngStyle]="getItemStyle(dock.id, docks.length)"
+        (click)="reserveDock(dock.id)">
         {{dock.id}}
         {{dock.size}}
         {{dock.maintenance}}

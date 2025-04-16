@@ -44,16 +44,16 @@ export class MakeReservationComponent implements OnInit {
           Validators.required,
           Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$'),
         ]),
-        reservation: this.formBuilder.group({
-          shipId: new FormControl(null, [Validators.required]),
-          dockId: new FormControl(null, [Validators.required]),
-          startTime: new FormControl('', [Validators.required]),
-          endTime: new FormControl('', [Validators.required]),
-        }),
+      }),
+      reservation: this.formBuilder.group({
+        shipId: new FormControl(null, [Validators.required]),
+        dockId: new FormControl(null, [Validators.required]),
+        startTime: new FormControl('', [Validators.required]),
+        endTime: new FormControl('', [Validators.required]),
       }),
     });
   }
-  
+
   get firstName() {
     return this.checkoutFormGroup.get('customer.firstName');
   }
@@ -69,14 +69,14 @@ export class MakeReservationComponent implements OnInit {
       this.checkoutFormGroup.markAllAsTouched();
       return;
     }
-  
+
     const reservationFormGroup = this.checkoutFormGroup.get('reservation');
-  
+
     const reservation: Reservation = {
       shipId: reservationFormGroup?.get('shipId')?.value,
       dockId: reservationFormGroup?.get('dockId')?.value,
       startTime: reservationFormGroup?.get('startTime')?.value,
-      endTime: reservationFormGroup?.get('endTime')?.value
+      endTime: reservationFormGroup?.get('endTime')?.value,
     };
 
     this.reservationService.createReservation(reservation).subscribe({
@@ -87,9 +87,7 @@ export class MakeReservationComponent implements OnInit {
       error: (err) => {
         console.error('❌ Fout bij reservering:', err);
         alert('Reservering is mislukt: ' + err.error.message);
-      }
+      },
     });
-  
   }
-
 }
