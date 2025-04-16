@@ -4,6 +4,7 @@ import { AuthService } from '../../services/auth.service';
 import { User } from '../../models/user.model';
 import {NgIf} from '@angular/common';
 import {TranslatePipe} from '@ngx-translate/core';
+import translate from 'translate';
 
 @Component({
   selector: 'app-account',
@@ -29,4 +30,6 @@ export class AccountComponent implements OnInit {
   setActiveTab(tab: 'gegevens' | 'voertuigen' | 'reservaties') {
     this.activeTab = tab;
   }
+
+  protected readonly translate = translate;
 }

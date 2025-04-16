@@ -29,9 +29,26 @@
 
   <section class="vehicle-container" *ngIf="activeTab === 'voertuigen'">
     <h2>{{ 'ACCOUNT.VEHICLES' | translate }}</h2>
+    <div *ngIf="user; else noUser">
+      <p><strong>{{ 'ACCOUNT.SHIP' | translate }}</strong> 1</p>
+      <p><strong>{{ 'ACCOUNT.SHIPSIZE' | translate }}</strong> MEDIUM</p>
+      <p><strong>{{ 'ACCOUNT.SHIPTYPE' | translate }}</strong> MILITARY</p>
+      <img [src]="'assets/images/ + getShipImageUrl()'" alt="ship_img">
+    </div>
+
+    <ng-template #noUser>
+      <p>Geen gebruiker ingelogd.</p>
+    </ng-template>
   </section>
 
   <section class="reservation-container" *ngIf="activeTab === 'reservaties'">
     <h2>{{ 'ACCOUNT.RESERVATIONS' | translate }}</h2>
+    <div *ngIf="user; else noUser">
+
+    </div>
+
+    <ng-template #noUser>
+      <p>Geen gebruiker ingelogd.</p>
+    </ng-template>
   </section>
 </main>
