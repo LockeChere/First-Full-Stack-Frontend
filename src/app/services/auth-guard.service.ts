@@ -1,4 +1,4 @@
-import { Injectable, Injector } from '@angular/core';
+import {computed, Injectable, Injector} from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from './auth.service';
 
@@ -12,9 +12,9 @@ export class AuthGuard implements CanActivate {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): boolean {
-    const user = this.authService.currentUser;
+    const user = computed(() => this.authService.userSignal());
 
-    if (user) {
+    if (user()) {
       return true;
     } else {
       this.router.navigate(['/login']);

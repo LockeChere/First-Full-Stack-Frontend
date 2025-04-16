@@ -15,15 +15,12 @@ import translate from 'translate';
   ],
   styleUrls: ['./account.component.scss']
 })
-export class AccountComponent implements OnInit {
-  user?: User;
+export class AccountComponent {
+  user = computed(() => this.authService.userSignal());
   protected isAdmin = computed(() => this.authService.isAdminSignal());
 
   constructor(private authService: AuthService) {}
 
-  ngOnInit(): void {
-    this.user = this.authService.currentUser;
-  }
 
   activeTab: 'gegevens' | 'voertuigen' | 'reservaties' = 'gegevens';
 
