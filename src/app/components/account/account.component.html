@@ -21,7 +21,7 @@
     <div *ngIf="user; else noUser">
         <p><strong>Email:</strong> {{ user()!.email }}</p>
         <p><strong>{{ 'ACCOUNT.ROLE' | translate }}</strong> {{ ('ACCOUNT.' + (isAdmin() ? 'ROLE_ADMIN' : 'ROLE_USER')) | translate }}</p>
-<!--        <p><strong>{{ 'ACCOUNT.FACTION' | translate }}</strong> {{user()!.userFaction.name}}</p>-->
+        <p><strong>{{ 'ACCOUNT.FACTION' | translate }}</strong> {{user()!.userFaction.name}}</p>
     </div>
 
     <ng-template #noUser>

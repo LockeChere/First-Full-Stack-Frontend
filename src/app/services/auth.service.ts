@@ -23,7 +23,7 @@ export class AuthService {
       this.isLoggedIn.set(true);
       const parsedUser = userData ? JSON.parse(userData) : null;
       this.currentUser.set(parsedUser);
-      console.log(this.currentUser);
+      console.log(this.currentUser());
     }
   }
 
