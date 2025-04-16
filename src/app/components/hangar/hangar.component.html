@@ -18,6 +18,7 @@
         [disabled]="dock.maintenance === true">
         {{dock.id}}
         {{dock.size}}
+        {{dock.is_reserved}}
         {{ ('HANGAR.' + dock.maintenance.toString()) | translate }}
       </button>
     }

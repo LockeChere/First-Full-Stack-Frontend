@@ -1,1 +1,6 @@
-<p>admin-dashboard works!</p>
+<div class="reservations">
+  @for (reservation of allReservations; track reservation.id) {
+    <p>Reservation: {{reservation.id}} that ends at {{reservation.endTime}}</p>
+    <button (click)="deleteReservation(reservation.id!)">X</button>
+  }
+</div>
