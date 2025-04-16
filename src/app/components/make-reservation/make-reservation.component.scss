@@ -1,79 +1,81 @@
-.reservation-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background: radial-gradient(ellipse at center, #0d1b2a, #000814);
-    font-family: 'Orbitron', sans-serif;
-    color: #ffffff;
+.reservation-form {
+  display: grid;
+  grid-template-columns: 1fr; 
+  gap: 1rem; 
+  max-width: 500px; /* Maximaal formaat van het formulier */
+  margin: 0 auto; 
+  margin-top: 30px;
+  color: #ffffff;
+  padding: 2rem;
+  background: linear-gradient(145deg, #1c2b3a, #162230);
+  border-radius: 1rem;
+  box-shadow: 0 0 30px rgba(0, 173, 181, 0.3);
+}
+
+.form-title {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #00adb5;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  font-size: 1rem;
+  color: #eeeeee;
+}
+
+.input-field,
+.select-field {
+  width: 93%;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid #393e46;
+  background-color: #222831;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  margin-bottom: 7px;
+
+  &:focus {
+    border-color: #00adb5;
+    box-shadow: 0 0 10px #00adb5;
+    outline: none;
   }
-  
-  .reservation-card {
-    background: linear-gradient(145deg, #1c2b3a, #162230);
-    padding: 2rem 3rem;
-    border-radius: 2rem;
-    box-shadow: 0 0 30px rgba(0, 173, 181, 0.3);
-    width: 100%;
-    max-width: 500px;
-    border: 1px solid rgba(0, 173, 181, 0.3);
+}
+
+.select-field{
+  width: 98%;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #00adb5;
+  border: none;
+  border-radius: 1.5rem;
+  color: #ffffff;
+  font-weight: bold;
+  margin-top: 10px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #00cfd1;
   }
-  
-  h2 {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    color: #00adb5;
+
+  &:disabled {
+    background-color: #393e46;
+    cursor: not-allowed;
   }
-  
-  label {
-    display: block;
-    margin-top: 1rem;
-    margin-bottom: 0.3rem;
-    font-size: 0.9rem;
-    color: #eeeeee;
-  }
-  
-  input {
-    width: 100%;
-    padding: 0.75rem;
-    border-radius: 1rem;
-    border: 1px solid #393e46;
-    background-color: #222831;
-    color: #ffffff;
-    transition: all 0.3s ease;
-  
-    &:focus {
-      border-color: #00adb5;
-      box-shadow: 0 0 10px #00adb5;
-      outline: none;
-    }
-  }
-  
-  button {
-    margin-top: 2rem;
-    width: 100%;
-    padding: 0.8rem;
-    background-color: #00adb5;
-    border: none;
-    border-radius: 1.5rem;
-    color: #ffffff;
-    font-weight: bold;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  
-    &:hover:not(:disabled) {
-      background-color: #00cfd1;
-    }
-  
-    &:disabled {
-      background-color: #393e46;
-      cursor: not-allowed;
-    }
-  }
-  
-  .error {
-    color: #ff6b6b;
-    font-size: 0.8rem;
-    margin-top: 0.25rem;
-  }
-  
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}

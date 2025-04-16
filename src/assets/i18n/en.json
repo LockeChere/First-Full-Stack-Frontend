@@ -47,5 +47,13 @@
     "MEDIUM":"Medium",
     "LARGE": "Large",
     "ADDSHIP": "Add Ship"
+  },
+
+  "RESERVATION": {
+    "SHIP": "Choose Ship",
+    "MAKE": "Make A Reservation",
+    "START": "Start Date",
+    "END":"End Date",
+    "CREATE":"Reserve"
   }
 }

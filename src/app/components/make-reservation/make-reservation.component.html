@@ -1,21 +1,29 @@
-<form [formGroup]="checkoutFormGroup" (ngSubmit)="onSubmit()">
-    <div formGroupName="customer">
-      <input formControlName="email" placeholder="E-mail" />
-    </div>
+<form [formGroup]="checkoutFormGroup" (ngSubmit)="onSubmit()" class="reservation-form">
+  <h2 class="form-title">{{ 'RESERVATION.MAKE' | translate }}</h2>
+  <hr>
   
-    <div formGroupName="reservation">
-      <select formControlName="shipId">
-        <option *ngFor="let ship of userShips" [value]="ship.id">{{ ship.name }} ({{ ship.size }})</option>
-      </select>
-  
-      <select formControlName="dockId">
-        <option *ngFor="let dock of availableDocks" [value]="dock.id">{{ dock.id }} ({{ dock.size }})</option>
-      </select>
-  
-      <input type="datetime-local" formControlName="startTime" />
-      <input type="datetime-local" formControlName="endTime" />
-    </div>
-  
-    <button type="submit">Reserveer</button>
-  </form>
-  
+  <div formGroupName="customer" class="form-group">
+    <label for="email">Email</label>
+    <input formControlName="email" placeholder="E-mail" class="input-field" />
+  </div>
+
+  <div formGroupName="reservation" class="form-group">
+    <label for="shipId">{{ 'RESERVATION.SHIP' | translate }}</label>
+    <select formControlName="shipId" class="select-field">
+      <option *ngFor="let ship of userShips"
+              [value]="ship.id"
+              [disabled]="selectedDockSize && ship.size !== selectedDockSize">
+              ID: {{ ship.id }}, Size: {{ ship.size }}
+        {{ selectedDockSize && ship.size !== selectedDockSize ? ' (unavailable)' : '' }}
+      </option>
+    </select>
+
+    <label for="startTime">{{ 'RESERVATION.START' | translate }}</label>
+    <input type="datetime-local" formControlName="startTime" class="input-field" />
+
+    <label for="endTime">{{ 'RESERVATION.END' | translate }}</label>
+    <input type="datetime-local" formControlName="endTime" class="input-field" />
+  </div>
+
+  <button type="submit" class="submit-btn">{{ 'RESERVATION.CREATE' | translate }}</button>
+</form>

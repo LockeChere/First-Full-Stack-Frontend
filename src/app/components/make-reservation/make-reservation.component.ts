@@ -5,26 +5,34 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ChewbaccaArmyValidator } from '../../validators/chewbacca-army-validator';
 import { Reservation } from '../../models/reservation';
 import { ReservationService } from '../../services/reservation.service';
+import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
+import { ShipService } from '../../services/ship.service';
+import { DockService } from '../../services/dock.service';
 
 @Component({
   selector: 'app-make-reservation',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule, TranslateModule],
   templateUrl: './make-reservation.component.html',
   styleUrl: './make-reservation.component.scss',
 })
 export class MakeReservationComponent implements OnInit {
   checkoutFormGroup!: FormGroup;
-  storage: Storage = sessionStorage;
+  userShips: any[] = [];
+  selectedDockSize: string | null = null;
 
   constructor(
     private formBuilder: FormBuilder,
     private router: Router,
-    private reservationService: ReservationService
+    private reservationService: ReservationService,
+    private shipService: ShipService,
+    private activatedRoute: ActivatedRoute,
+    private dockService: DockService 
   ) {}
 
   ngOnInit(): void {
@@ -42,6 +50,14 @@ export class MakeReservationComponent implements OnInit {
         endTime: new FormControl('', [Validators.required]),
       }),
     });
+        // Haal de dockId op uit de query parameters
+    this.activatedRoute.queryParams.subscribe(params => {
+      const dockId = params['dockId'];
+      this.loadDockSize(dockId);  
+    });
+    this.loadUserShips();
+
+
   }
 
   get firstName() {
@@ -52,6 +68,31 @@ export class MakeReservationComponent implements OnInit {
   }
   get email() {
     return this.checkoutFormGroup.get('customer.email');
+  }
+
+  loadDockSize(dockId: number): void {
+    // Je zou hier je API kunnen aanroepen om het dock te vinden met de bijbehorende grootte
+    // Dit is een voorbeeld:
+    // Stel dat je een service hebt die de dock-informatie teruggeeft
+    this.dockService.getDockById(dockId).subscribe({
+      next: (dock) => {
+        this.selectedDockSize = dock.size;  // Stel de geselecteerde dock-grootte in
+      },
+      error: (err) => {
+        console.error('Fout bij ophalen dock:', err);
+      }
+    });
+  }
+
+  loadUserShips(): void {
+    this.shipService.loadMyShips().subscribe({
+      next: (ships) => {
+        this.userShips = ships;
+      },
+      error: (err) => {
+        console.error('Fout bij ophalen van schepen:', err);
+      }
+    });
   }
 
   onSubmit() {

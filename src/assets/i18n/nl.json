@@ -48,5 +48,13 @@
     "MEDIUM":"Gemiddeld",
     "LARGE": "Groot",
     "ADDSHIP": "Schip Toevoegen"
+  },
+
+  "RESERVATION": {
+    "SHIP": "Kies uw Schip",
+    "MAKE": "Reserveer nu",
+    "START": "Begindatum",
+    "END":"Einddatum",
+    "CREATE":"Reserveer"
   }
 }
