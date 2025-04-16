@@ -3,24 +3,19 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Ship } from '../models/ship.model';
 import { AuthService } from './auth.service';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ShipService {
 
-  private createUrl = 'http://localhost:8080/api/ships/create'
+  private apiUrl = environment.apiUrl;
 
   constructor(private httpClient: HttpClient, private authService: AuthService) { }
 
   addShip(ship: Ship): Observable<Ship> {
-    const token = this.authService.getToken;
-
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`
-    });
     
-    return this.httpClient.post<Ship>(`${this.createUrl}`, ship, { headers });
+    return this.httpClient.post<Ship>(`${this.apiUrl}/ships/create`, ship);
   }
 }
