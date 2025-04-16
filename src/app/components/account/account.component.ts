@@ -1,5 +1,5 @@
 // account.component.ts
-import { Component, OnInit } from '@angular/core';
+import {Component, computed, OnInit} from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { User } from '../../models/user.model';
 import {NgIf} from '@angular/common';
@@ -16,6 +16,7 @@ import {TranslatePipe} from '@ngx-translate/core';
 })
 export class AccountComponent implements OnInit {
   user?: User;
+  protected isAdmin = computed(() => this.authService.isAdminSignal());
 
   constructor(private authService: AuthService) {}
 
