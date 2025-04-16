@@ -12,8 +12,12 @@
     "NO_ACCOUNT": "Nog geen account? Maak hier een account aan",
     "ROLE_USER": "Gebruiker",
     "ROLE_ADMIN": "Beheerder",
+    "DETAILBTN": "Gegevens",
+    "SHIPBTN": "Schepen",
+    "RESERVATIONBTN": "Reserveringen",
+    "REGISTERSHIPBTN": "Registreer jouw schip",
     "DETAILS": "Gegevens",
-    "VEHICLES": "Voertuigen",
+    "SHIPS": "Schepen",
     "RESERVATIONS": "Reserveringen",
     "DETAILSTITLE": "Accountgegevens",
     "ROLE": "Rol:",
@@ -22,10 +26,13 @@
     "EDIT": "Bewerken",
     "SHIP": "Schip:",
     "SHIPSIZE": "Schip grootte:",
-    "SHIPTYPE": "Schip type:"
+    "SHIPTYPE": "Schip type:",
+    "HISTORY": "History"
   },
 
   "HANGAR": {
-    "LEVEL": "Niveau"
+    "LEVEL": "Niveau",
+    "true": "buiten gebruik",
+    "false": "operationeel"
   }
 }

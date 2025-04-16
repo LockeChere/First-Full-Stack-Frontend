@@ -2,17 +2,17 @@
   <img class="station-img" [src]="'assets/images/spacestation.png'" alt="">
   <div class="top-navigation">
     <button (click)="setActiveTab('gegevens')" [class.active]="activeTab === 'gegevens'">
-      {{ 'ACCOUNT.DETAILS' | translate }}
+      {{ 'ACCOUNT.DETAILBTN' | translate }}
       <span *ngIf="activeTab === 'gegevens'">↑</span>
     </button>
     <button (click)="setActiveTab('voertuigen')" [class.active]="activeTab === 'voertuigen'">
-      {{ 'ACCOUNT.VEHICLES' | translate }}
+      {{ 'ACCOUNT.SHIPBTN' | translate }}
       <span *ngIf="activeTab === 'voertuigen'">↑</span>
     </button>
-    <button *ngIf="isLoggedIn()" (click)="goToCreateShip()">Create Your Own Ship</button>
+    <button *ngIf="isLoggedIn()" (click)="goToCreateShip()">{{  'ACCOUNT.REGISTERSHIPBTN' | translate }}</button>
 
     <button (click)="setActiveTab('reservaties')" [class.active]="activeTab === 'reservaties'">
-      {{ 'ACCOUNT.RESERVATIONS' | translate }}
+      {{ 'ACCOUNT.RESERVATIONBTN' | translate }}
       <span *ngIf="activeTab === 'reservaties'">↑</span>
     </button>
   </div>
@@ -21,7 +21,7 @@
     <div *ngIf="user; else noUser">
         <p><strong>Email:</strong> {{ user()!.email }}</p>
         <p><strong>{{ 'ACCOUNT.ROLE' | translate }}</strong> {{ ('ACCOUNT.' + (isAdmin() ? 'ROLE_ADMIN' : 'ROLE_USER')) | translate }}</p>
-        <p><strong>{{ 'ACCOUNT.FACTION' | translate }}</strong> {{user()!.userFaction.name}}</p>
+<!--        <p><strong>{{ 'ACCOUNT.FACTION' | translate }}</strong> {{user()!.userFaction.name}}</p>-->
     </div>
 
     <ng-template #noUser>
@@ -46,7 +46,8 @@
   <section class="reservation-container" *ngIf="activeTab === 'reservaties'">
     <h2>{{ 'ACCOUNT.RESERVATIONS' | translate }}</h2>
     <div *ngIf="user; else noUser">
-
+      <p><strong>{{  'ACCOUNT.RESERVATIONS' | translate }}</strong></p>
+      <p><strong>{{ 'ACCOUNT.HISTORY' | translate }}</strong></p>
     </div>
 
     <ng-template #noUser>

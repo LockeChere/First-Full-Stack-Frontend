@@ -12,8 +12,12 @@
     "NO_ACCOUNT": "No account?, register here",
     "ROLE_USER": "User",
     "ROLE_ADMIN": "Admin",
+    "DETAILBTN": "Details",
+    "SHIPBTN": "Ships",
+    "RESERVATIONBTN": "Reservations",
+    "REGISTERSHIPBTN": "Register your ship",
     "DETAILS": "Details",
-    "VEHICLES": "Vehicles",
+    "SHIPS": "Ships",
     "RESERVATIONS": "Reservations",
     "DETAILSTITLE": "Accountdetails",
     "ROLE": "Role:",
@@ -22,10 +26,13 @@
     "EDIT": "Edit",
     "SHIP": "Ship:",
     "SHIPSIZE": "Ship size:",
-    "SHIPTYPE": "Ship type:"
+    "SHIPTYPE": "Ship type:",
+    "HISTORY": "History"
   },
 
   "HANGAR": {
-    "LEVEL": "Level"
+    "LEVEL": "Level",
+    "true": "on maintenance",
+    "false": "operational"
   }
 }
