@@ -18,7 +18,11 @@
     "DETAILSTITLE": "Accountdetails",
     "ROLE": "Role:",
     "FACTION": "Faction:",
-    "EDIT": "Edit"
+    "undefined": "Geen faction",
+    "EDIT": "Edit",
+    "SHIP": "Ship:",
+    "SHIPSIZE": "Ship size:",
+    "SHIPTYPE": "Ship type:"
   },
 
   "HANGAR": {

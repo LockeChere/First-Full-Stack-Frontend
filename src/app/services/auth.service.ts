@@ -13,7 +13,7 @@ export class AuthService {
   private apiUrl = `${environment.apiUrl}`;
   storage: Storage = localStorage;
   private destroyRef = inject(DestroyRef);
-  public currentUser?: User;
+  public currentUser = signal<User | null>(null);
   public isLoggedIn = signal(false);
   public isAdmin = signal(false);
 
@@ -22,7 +22,8 @@ export class AuthService {
     if (userData != null) {
       this.isLoggedIn.set(true);
       const parsedUser = userData ? JSON.parse(userData) : null;
-      this.currentUser = parsedUser;
+      this.currentUser.set(parsedUser);
+      console.log(this.currentUser);
     }
   }
 
@@ -45,7 +46,7 @@ export class AuthService {
   checkRoleOnBackend(token?: string ) {
     let userRole = ""
     if (token == null) {
-      token = this.currentUser?.token;
+      token = this.currentUser()?.token;
     }
 
     const subscription= this.http
@@ -65,11 +66,15 @@ export class AuthService {
   }
 
   get getToken() {
-    return this.currentUser?.token
+    return this.currentUser()?.token
   }
 
   get isAdminSignal() {
     return this.isAdmin;
+  }
+
+  get userSignal() {
+    return this.currentUser;
   }
 
 

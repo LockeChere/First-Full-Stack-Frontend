@@ -18,7 +18,11 @@
     "DETAILSTITLE": "Accountgegevens",
     "ROLE": "Rol:",
     "FACTION": "Factie:",
-    "EDIT": "Bewerken"
+    "undefined": "Geen factie",
+    "EDIT": "Bewerken",
+    "SHIP": "Schip:",
+    "SHIPSIZE": "Schip grootte:",
+    "SHIPTYPE": "Schip type:"
   },
 
   "HANGAR": {
