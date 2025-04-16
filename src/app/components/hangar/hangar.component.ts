@@ -3,11 +3,14 @@ import {DockService} from '../../services/dock.service';
 import {NgStyle} from '@angular/common';
 import {Dock} from '../../models/dock.model';
 import { Router } from '@angular/router';
+import {TranslatePipe} from '@ngx-translate/core';
+import translate from 'translate';
 
 @Component({
   selector: 'app-hangar',
   imports: [
-    NgStyle
+    NgStyle,
+    TranslatePipe
   ],
   templateUrl: './hangar.component.html',
   styleUrl: './hangar.component.scss'
@@ -46,4 +49,6 @@ export class HangarComponent {
       transformOrigin: 'center'
     };
   }
+
+  protected readonly translate = translate;
 }

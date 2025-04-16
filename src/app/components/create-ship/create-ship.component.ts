@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Ship } from '../../models/ship.model';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Route } from '@angular/router';
+import { ActivatedRoute, Route, Router } from '@angular/router';
 import { HttpHeaders } from '@angular/common/http';
 import { AuthService } from '../../services/auth.service';
 import { ShipService } from '../../services/ship.service';
@@ -21,7 +21,8 @@ export class CreateShipComponent {
   constructor(private fb: FormBuilder,
               private route: ActivatedRoute,
               private authService: AuthService,
-              private shipService: ShipService){
+              private shipService: ShipService,
+              private router: Router){
     this.shipForm = this.fb.group({
       size: ['', Validators.required],
       imgUrl: ['', Validators.required],
@@ -43,11 +44,17 @@ export class CreateShipComponent {
     });
 
     this.shipService.addShip(newShip).subscribe(
-      () => {this.shipForm.reset();},
+      () => {
+        alert('Ship successfully created!');
+        this.router.navigate(['/account']);
+        this.shipForm.reset();
+      },
       (error) => {
         console.error('Error adding ship:', error);
+        alert('Error creating ship!');
       }
     );
+  
     this.ships.push(newShip);
     this.shipForm.reset();
   }

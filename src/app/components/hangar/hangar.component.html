@@ -12,7 +12,7 @@
         (click)="reserveDock(dock.id)">
         {{dock.id}}
         {{dock.size}}
-        {{dock.maintenance}}
+        {{ ('HANGAR.' + dock.maintenance.toString()) | translate }}
       </button>
     }
   </section>
