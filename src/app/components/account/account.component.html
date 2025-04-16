@@ -1,4 +1,5 @@
 <main class="account-page">
+  <img class="station-img" [src]="'assets/images/spacestation.png'" alt="">
   <div class="top-navigation">
     <button (click)="setActiveTab('gegevens')" [class.active]="activeTab === 'gegevens'">
       {{ 'ACCOUNT.DETAILS' | translate }}
@@ -18,9 +19,9 @@
   <section class="account-container" *ngIf="activeTab === 'gegevens'">
     <h1>{{ 'ACCOUNT.DETAILSTITLE' | translate }}</h1>
     <div *ngIf="user; else noUser">
-        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Email:</strong> {{ user()!.email }}</p>
         <p><strong>{{ 'ACCOUNT.ROLE' | translate }}</strong> {{ ('ACCOUNT.' + (isAdmin() ? 'ROLE_ADMIN' : 'ROLE_USER')) | translate }}</p>
-        <p><strong>{{ 'ACCOUNT.FACTION' | translate }}</strong> {{ ('ACCOUNT.' + user.faction) | translate }}</p>
+        <p><strong>{{ 'ACCOUNT.FACTION' | translate }}</strong> {{user()!.userFaction.name}}</p>
     </div>
 
     <ng-template #noUser>
@@ -30,9 +31,26 @@
 
   <section class="vehicle-container" *ngIf="activeTab === 'voertuigen'">
     <h2>{{ 'ACCOUNT.VEHICLES' | translate }}</h2>
+    <div *ngIf="user; else noUser">
+      <p><strong>{{ 'ACCOUNT.SHIP' | translate }}</strong> 1</p>
+      <p><strong>{{ 'ACCOUNT.SHIPSIZE' | translate }}</strong> MEDIUM</p>
+      <p><strong>{{ 'ACCOUNT.SHIPTYPE' | translate }}</strong> MILITARY</p>
+      <img [src]="'assets/images/ + getShipImageUrl()'" alt="ship_img">
+    </div>
+
+    <ng-template #noUser>
+      <p>Geen gebruiker ingelogd.</p>
+    </ng-template>
   </section>
 
   <section class="reservation-container" *ngIf="activeTab === 'reservaties'">
     <h2>{{ 'ACCOUNT.RESERVATIONS' | translate }}</h2>
+    <div *ngIf="user; else noUser">
+
+    </div>
+
+    <ng-template #noUser>
+      <p>Geen gebruiker ingelogd.</p>
+    </ng-template>
   </section>
 </main>

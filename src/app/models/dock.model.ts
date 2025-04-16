@@ -1,6 +1,6 @@
 export interface Dock {
   id: number;
-  size: string;
+  size: 'SMALL' | 'MEDIUM' | 'LARGE';
   is_reserved: boolean;
   reservedUntil: string;
   maintenance: boolean;

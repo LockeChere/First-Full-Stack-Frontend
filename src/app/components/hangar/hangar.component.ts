@@ -2,6 +2,7 @@ import {Component, effect, inject} from '@angular/core';
 import {DockService} from '../../services/dock.service';
 import {NgStyle} from '@angular/common';
 import {Dock} from '../../models/dock.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-hangar',
@@ -13,8 +14,10 @@ import {Dock} from '../../models/dock.model';
 })
 export class HangarComponent {
   private dockService = inject(DockService)
+  private router = inject(Router);
   protected docksSignal = this.dockService.getDocks;
   protected docks: Dock[] = [];
+
 
   constructor() {
     effect(() => {
@@ -25,6 +28,10 @@ export class HangarComponent {
         this.docks = docks;
       }
     });
+  }
+
+  reserveDock(dockId: number){
+    this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
   }
 
   getItemStyle(index: number, totalItems: number) { // gets the angle of the rotation

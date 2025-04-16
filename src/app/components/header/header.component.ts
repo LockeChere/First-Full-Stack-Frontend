@@ -38,7 +38,6 @@ export class HeaderComponent {
     if (this.isLoggedIn()) {
       this.authService.checkRoleOnBackend();
     }
-
   }
 
 
