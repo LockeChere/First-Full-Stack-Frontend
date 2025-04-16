@@ -4,6 +4,9 @@ import { AuthService } from '../../services/auth.service';
 import { User } from '../../models/user.model';
 import {NgIf} from '@angular/common';
 import {TranslatePipe} from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import translate from 'translate';
+
 
 @Component({
   selector: 'app-account',
@@ -27,5 +30,14 @@ export class AccountComponent {
 
   setActiveTab(tab: 'gegevens' | 'voertuigen' | 'reservaties') {
     this.activeTab = tab;
+  }
+
+
+  isLoggedIn(): boolean {
+    return this.authService.isLoggedIn();
+  }
+
+  goToCreateShip(): void {
+    this.router.navigate(['/create-ship']);
   }
 }
