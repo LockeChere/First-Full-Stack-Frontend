@@ -9,7 +9,9 @@
         [class.M]="dock.size === 'MEDIUM'"
         [class.L]="dock.size === 'LARGE'"
         [ngStyle]="getItemStyle(dock.id, docks.length)"
-        (click)="reserveDock(dock.id)">
+        [class.maintenance]="dock.maintenance === true"
+        (click)="reserveDock(dock.id)"
+        [disabled]="dock.maintenance === true">
         {{dock.id}}
         {{dock.size}}
         {{ ('HANGAR.' + dock.maintenance.toString()) | translate }}

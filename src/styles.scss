@@ -50,5 +50,13 @@ $sparkle-colors: #fffacd, #ff69b4, #add8e6, #ffffff;
   &::selection {
     background: none;
   }
+
+  @font-face {
+    font-family: 'Star Jedi';
+    src: url('/assets/fonts/Rajdhani-Bold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  
 }
 
