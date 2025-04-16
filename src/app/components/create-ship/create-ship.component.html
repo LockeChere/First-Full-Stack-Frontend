@@ -1,0 +1,11 @@
+<form *ngIf="!editingShip" [formGroup]="shipForm" (ngSubmit)="addShip()">
+    <input formControlName="shipTypeId" placeholder="Ship Type ID" required>
+    <input formControlName="size" placeholder="Size" required>
+    <input formControlName="imgUrl" placeholder="Image URL">
+      
+    <label>
+      Carrying Dangerous Goods?:
+      <input formControlName="carryingDangerous" type="checkbox">
+    </label>  
+    <button type="submit">Add Ship</button>
+  </form>

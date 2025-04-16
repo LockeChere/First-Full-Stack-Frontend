@@ -8,6 +8,8 @@
       {{ 'ACCOUNT.VEHICLES' | translate }}
       <span *ngIf="activeTab === 'voertuigen'">↑</span>
     </button>
+    <button *ngIf="isLoggedIn()" (click)="goToCreateShip()">Create Your Own Ship</button>
+
     <button (click)="setActiveTab('reservaties')" [class.active]="activeTab === 'reservaties'">
       {{ 'ACCOUNT.RESERVATIONS' | translate }}
       <span *ngIf="activeTab === 'reservaties'">↑</span>
