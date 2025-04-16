@@ -16,7 +16,8 @@
     "VEHICLES": "Voertuigen",
     "RESERVATIONS": "Reservaties",
     "DETAILSTITLE": "Accountgegevens",
-    "ROLE": "Rol:"
+    "ROLE": "Rol:",
+    "FACTION": "Factie:"
   },
 
   "HANGAR": {

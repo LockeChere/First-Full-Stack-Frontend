@@ -18,6 +18,7 @@
     <div *ngIf="user; else noUser">
       <p><strong>Email:</strong> {{ user.email }}</p>
       <p><strong>{{ 'ACCOUNT.ROLE' | translate }}</strong> {{ ('ACCOUNT.' + user.role) | translate }}</p>
+      <p><strong>{{ 'ACCOUNT.FACTION' | translate }}</strong> {{ ('ACCOUNT.' + user.faction) | translate }}</p>
     </div>
     <ng-template #noUser>
       <p>Geen gebruiker ingelogd.</p>
