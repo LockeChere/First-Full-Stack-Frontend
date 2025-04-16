@@ -8,6 +8,7 @@ import { AdminDashboardComponent } from './components/admin-dashboard/admin-dash
 import { AuthGuard } from './services/auth-guard.service';
 import {AccountComponent} from './components/account/account.component';
 import {AdminGuard} from './services/admin-guard.service';
+import { MakeReservationComponent } from './components/make-reservation/make-reservation.component';
 // import {RegisterComponent} from './components/register/register.component';
 
 const canAccesLogin: CanMatchFn =(route, segments) => {
@@ -25,6 +26,11 @@ function sendToLoginPage(authService: AuthService, injector: Injector) {
 }
 
 export const routes: Routes = [
+  {
+    path: 'make-reservation',
+    component: MakeReservationComponent,
+    canActivate: [AuthGuard]
+  },
   {
     path: 'admin-dashboard',
     component: AdminDashboardComponent,

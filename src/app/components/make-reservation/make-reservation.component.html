@@ -1,1 +1,23 @@
-<p>make-reservation works!</p>
+<form [formGroup]="checkoutFormGroup" (ngSubmit)="onSubmit()">
+    <div formGroupName="customer">
+      <input formControlName="firstName" placeholder="Voornaam" />
+      <input formControlName="lastName" placeholder="Achternaam" />
+      <input formControlName="email" placeholder="E-mail" />
+    </div>
+  
+    <div formGroupName="reservation">
+      <select formControlName="shipId">
+        <option *ngFor="let ship of userShips" [value]="ship.id">{{ ship.name }} ({{ ship.size }})</option>
+      </select>
+  
+      <select formControlName="dockId">
+        <option *ngFor="let dock of availableDocks" [value]="dock.id">{{ dock.id }} ({{ dock.size }})</option>
+      </select>
+  
+      <input type="datetime-local" formControlName="startTime" />
+      <input type="datetime-local" formControlName="endTime" />
+    </div>
+  
+    <button type="submit">Reserveer</button>
+  </form>
+  
