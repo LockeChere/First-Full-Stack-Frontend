@@ -51,14 +51,16 @@ $neonColors: (
   animation: multiNeonPulse 8s infinite linear;
 }
 
+
 .inner-circle-bg {
   position: absolute;
   width: 55%;
   height: 55%;
-  background-color: #e8ab5acc;
+  background-color: #e8ab5abb;
   border-radius: 50%;
   z-index: 1;
 }
+
 
 .inner-circle {
   position: absolute;

@@ -6,6 +6,7 @@ import {AuthService} from '../../services/auth.service';
 import {ClassService} from '../../services/class.service';
 import { MatIconModule } from '@angular/material/icon';
 import { Observable } from 'rxjs';
+import { AccessibilityComponent } from "../accessibility/accessibility.component";
 
 @Component({
   selector: 'app-header',
@@ -15,7 +16,8 @@ import { Observable } from 'rxjs';
     NgIf,
     TranslatePipe,
     MatIconModule,
-  ],
+    AccessibilityComponent
+],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })

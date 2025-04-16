@@ -4,6 +4,8 @@
     {{ 'HEADER.HOME' | translate }}
   </a>
 
+  <app-accessibility></app-accessibility>
+
   @if (isLoggedIn()) {
   <a routerLink="/account" class="account-btn" (click)="GoToAccount()">
     <span class="material-symbols-outlined">person</span>
