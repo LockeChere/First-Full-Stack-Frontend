@@ -37,7 +37,9 @@
   "HANGAR": {
     "LEVEL": "Level",
     "true": "On Maintenance",
-    "false": "Operational"
+    "false": "Operational",
+    "LEVEL1": "Level 1",
+    "LEVEL2": "Level 2"
   },
   "CREATE": {
     "DANGEROUSWARE": "Contains dangerous goods",

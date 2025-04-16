@@ -23,6 +23,8 @@ export class HangarComponent {
   protected docksSignal = this.dockService.getDocks;
   protected docks: Dock[] = [];
 
+  currentLevel: number = 1;
+
 
   constructor() {
     effect(() => {
@@ -50,6 +52,14 @@ export class HangarComponent {
     `,
       transformOrigin: 'center'
     };
+  }
+
+  get filteredDocks() {
+    return this.docks.filter(dock => dock.level === this.currentLevel);
+  }
+
+  switchLevel(level: number): void {
+    this.currentLevel = level;
   }
 
   protected readonly translate = translate;

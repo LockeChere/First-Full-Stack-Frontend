@@ -1,10 +1,10 @@
 $neonColors: (
-  #0ff,    
-  #ff00ff, 
-  #ffff00, 
-  #00ff00, 
-  #ff0000, 
-  #6600ff 
+  #0ff,
+  #ff00ff,
+  #ffff00,
+  #00ff00,
+  #ff0000,
+  #6600ff
 );
 
 
@@ -93,7 +93,7 @@ $neonColors: (
   font-size: 20px;
   color: #000000;
   text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.688);
-  
+
 
   &:hover {
     background-color: #68b1c8;
@@ -143,14 +143,47 @@ $neonColors: (
 
 .dock-button.maintenance:disabled {
   background-color: #f44336;
-  opacity: 0.6; 
+  opacity: 0.6;
 }
 
 .dock-button.maintenance:hover {
-  background-color: #ff0000; 
-  box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; 
-  transform: scale(1.05); 
+  background-color: #ff0000;
+  box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+  transform: scale(1.05);
 }
 
+.level-buttons {
+  position: absolute;
+  top: 1rem;
+  right: -10rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
 
+  .lvl-btn1,
+  .lvl-btn2 {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #00b4d8;
+    background-color: #012a4a;
+    color: #caf0f8;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.3);
 
+    &:hover {
+      background-color: #023e8a;
+      color: #ffffff;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(0, 180, 216, 0.6);
+    }
+
+    &.active {
+      background-color: #00b4d8;
+      color: #03045e;
+      box-shadow: 0 0 20px rgba(0, 180, 216, 0.9);
+    }
+  }
+}

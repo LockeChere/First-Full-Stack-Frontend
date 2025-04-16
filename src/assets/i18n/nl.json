@@ -37,7 +37,9 @@
   "HANGAR": {
     "LEVEL": "Niveau",
     "true": "Buiten gebruik",
-    "false": "Operationeel"
+    "false": "Operationeel",
+    "LEVEL1": "Niveau 1",
+    "LEVEL2": "Niveau 2"
   },
 
   "CREATE": {
