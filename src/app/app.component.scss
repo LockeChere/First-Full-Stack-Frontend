@@ -1,15 +1,21 @@
-
-
 .app-background {
   background-image: url('/assets/images/challengeweek_bg.png');
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-size: contain;
+  background-repeat: repeat;
   background-position: center center;
   opacity: 0.95;
   min-height: 100vh;
-  width: 100%;
+  height: auto;
+  width: auto;
   display: flex;
   flex-direction: column;
+}
+
+@media screen and (max-width: 768px) {
+  .app-background {
+    padding: 10px;
+    width: 100%;
+  }
 }
 
 main {
