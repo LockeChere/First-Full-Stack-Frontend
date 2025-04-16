@@ -75,7 +75,7 @@ export class MakeReservationComponent implements OnInit {
         this.router.navigateByUrl('/confirmation');
       },
       error: (err) => {
-        console.error('❌ Fout bij reservering:', err);
+        console.error('Fout bij reservering:', err);
         alert('Reservering is mislukt: ' + err.error.message);
       },
     });

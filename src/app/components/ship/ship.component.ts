@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { ShipService } from '../../services/ship.service';
 import { Ship } from '../../models/ship.model';
 import { TranslateModule } from '@ngx-translate/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-ship',
-  imports: [TranslateModule],
+  imports: [TranslateModule, CommonModule],
   templateUrl: './ship.component.html',
   styleUrl: './ship.component.scss'
 })

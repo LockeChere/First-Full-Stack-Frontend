@@ -25,33 +25,19 @@
     </div>
 
     <ng-template #noUser>
-      <p>Geen gebruiker ingelogd.</p>
+      <p>{{ 'ACCOUNT.NOUSER' | translate }}</p>
     </ng-template>
   </section>
 
   <section class="vehicle-container" *ngIf="activeTab === 'voertuigen'">
-    <h2>{{ 'ACCOUNT.VEHICLES' | translate }}</h2>
-    <div *ngIf="user; else noUser">
-      <p><strong>{{ 'ACCOUNT.SHIP' | translate }}</strong> 1</p>
-      <p><strong>{{ 'ACCOUNT.SHIPSIZE' | translate }}</strong> MEDIUM</p>
-      <p><strong>{{ 'ACCOUNT.SHIPTYPE' | translate }}</strong> MILITARY</p>
-      <img [src]="'assets/images/ + getShipImageUrl()'" alt="ship_img">
-    </div>
-
+    <h3>{{ 'ACCOUNT.VEHICLES' | translate }}</h3>
+    <app-ship></app-ship>
     <ng-template #noUser>
-      <p>Geen gebruiker ingelogd.</p>
+      <p>{{ 'ACCOUNT.NOUSER' | translate }}</p>
     </ng-template>
   </section>
 
   <section class="reservation-container" *ngIf="activeTab === 'reservaties'">
-    <h2>{{ 'ACCOUNT.RESERVATIONS' | translate }}</h2>
-    <div *ngIf="user; else noUser">
-      <p><strong>{{  'ACCOUNT.RESERVATIONS' | translate }}</strong></p>
-      <p><strong>{{ 'ACCOUNT.HISTORY' | translate }}</strong></p>
-    </div>
-
-    <ng-template #noUser>
-      <p>Geen gebruiker ingelogd.</p>
-    </ng-template>
+    <app-my-reservation></app-my-reservation>
   </section>
 </main>

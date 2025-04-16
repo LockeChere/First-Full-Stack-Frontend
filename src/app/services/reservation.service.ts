@@ -16,4 +16,8 @@ export class ReservationService {
     return this.httpClient.post(`${this.apiUrl}/reservation/create`, reservation);
   }
 
+  loadMyReservations(): Observable<any> {
+    return this.httpClient.get<any>(`${this.apiUrl}/reservation/my-reservation`);
+  }
+
 }

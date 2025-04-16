@@ -19,6 +19,6 @@ export class ShipService {
   }
 
   loadMyShips(): Observable<any> {
-    return this.httpClient.get<any>(`${this.apiUrl}/my-ships`);
+    return this.httpClient.get<any>(`${this.apiUrl}/ships/my-ships`);
   }
 }
