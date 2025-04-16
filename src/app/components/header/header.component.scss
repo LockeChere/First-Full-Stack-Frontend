@@ -27,11 +27,13 @@ header {
       'GRAD' 0,
       'opsz' 24;
       font-size: 20px;
+      font-family: 'Star Jedi', sans-serif;
     }
 
     .admin-btn mat-icon {
       font-size: 32px; 
       color: #333;
+      font-family: 'Star Jedi', sans-serif;
     }
 
     &:hover {
@@ -91,6 +93,11 @@ header {
 .dropdown.open .dropdown-list {
   opacity: 1;
   pointer-events: auto;
+}
+
+.nav-link{
+  font-family: 'Star Jedi', sans-serif;
+  font-size: 32px;
 }
 
 

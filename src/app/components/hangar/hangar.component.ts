@@ -5,14 +5,14 @@ import {Dock} from '../../models/dock.model';
 import { Router } from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import translate from 'translate';
-import { AccessibilityComponent } from "../accessibility/accessibility.component";
+
 
 @Component({
   selector: 'app-hangar',
   imports: [
     NgStyle,
     TranslatePipe,
-    AccessibilityComponent
+
 ],
   templateUrl: './hangar.component.html',
   styleUrl: './hangar.component.scss'

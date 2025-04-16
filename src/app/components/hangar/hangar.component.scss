@@ -86,17 +86,18 @@ $neonColors: (
   display: flex;
   justify-content: center;
   align-items: center;
-  cursor: pointer;
+  cursor: url('/assets/images/spaceship-cursor.png') 16 16, pointer;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
   font-family: 'Star Jedi', sans-serif;
   font-size: 20px;
   color: #000000;
   text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.688);
+  
 
   &:hover {
     background-color: #68b1c8;
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 20px #0088ff, 0 0 40px #0088ff, 0 0 60px #0088ff; /* Neon gloed effect */
     transform: translateY(-4px);
   }
 
@@ -137,10 +138,18 @@ $neonColors: (
 .dock-button.maintenance {
   background-color: #f44336;
   text-decoration: line-through;
+
 }
 
 .dock-button.maintenance:disabled {
   background-color: #f44336;
+  opacity: 0.6; 
+}
+
+.dock-button.maintenance:hover {
+  background-color: #ff0000; 
+  box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; 
+  transform: scale(1.05); 
 }
 
 

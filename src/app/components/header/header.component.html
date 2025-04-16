@@ -1,21 +1,21 @@
 <header>
   <a routerLink="" class="nav-link">
-    <span class="material-symbols-outlined">home</span>
-    {{ 'HEADER.HOME' | translate }}
+    <span class="material-symbols-outlined">{{ 'HEADER.HOME' | translate }}</span>
+    
   </a>
 
   <app-accessibility></app-accessibility>
 
   @if (isLoggedIn()) {
   <a routerLink="/account" class="account-btn" (click)="GoToAccount()">
-    <span class="material-symbols-outlined">person</span>
-    {{ 'HEADER.ACCOUNT' | translate }}
+    <span class="material-symbols-outlined">{{ 'HEADER.ACCOUNT' | translate }}</span>
+    
   </a>
   }
   @else {
     <a routerLink="/login" class="account-btn" (click)="GoToLogIn()">
-      <span class="material-symbols-outlined">person</span>
-      {{ 'HEADER.ACCOUNT' | translate }}
+      <span class="material-symbols-outlined">{{ 'HEADER.ACCOUNT' | translate }}</span>
+      
     </a>
   }
   @if (isLoggedIn()) {
