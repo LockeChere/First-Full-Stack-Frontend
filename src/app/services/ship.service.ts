@@ -15,7 +15,10 @@ export class ShipService {
   constructor(private httpClient: HttpClient, private authService: AuthService) { }
 
   addShip(ship: Ship): Observable<Ship> {
-    
     return this.httpClient.post<Ship>(`${this.apiUrl}/ships/create`, ship);
+  }
+
+  loadMyShips(): Observable<any> {
+    return this.httpClient.get<any>(`${this.apiUrl}/my-ships`);
   }
 }
