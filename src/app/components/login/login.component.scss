@@ -12,6 +12,14 @@
   flex-direction: column;
   gap: 16px;
 
+  .form-title {
+    font-size: 1.5em;  /* De grootte van de titel */
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 20px;  /* Ruimte tussen de titel en de invoervelden */
+    text-align: center;
+  }
+
   &:hover {
     transform: scale(1.01);
   }

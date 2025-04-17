@@ -7,6 +7,7 @@
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     transition: transform 0.2s ease-in-out;
     color:#ccc;
+    font-family: 'Star Jedi', sans-serif;
   }
   
   .reservation-card:hover {
@@ -15,11 +16,13 @@
   
   .section-title {
     font-size: 1.5em;
+    font-family: 'Star Jedi', sans-serif;
     margin-bottom: 8px;
   }
   
   .section-subtitle {
     font-weight: bold;
+    font-family: 'Star Jedi', sans-serif;
     margin: 8px 0;
   }
   
@@ -28,4 +31,4 @@
     border: none;
     border-top: 2px dashed #ccc;
   }
-  
+

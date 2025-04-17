@@ -31,7 +31,9 @@
     "NOSHIPS": "Geen schepen gevonden",
     "NOUSER": "Geen gebruiker gevonden",
     "VEHICLES": "Mijn Schepen",
-    "ACTIVERESERVE": "Actieve Reserveringen"
+    "ACTIVERESERVE": "Actieve Reserveringen",
+    "REGISTER": "Registreren",
+    "LOGIN": "Inloggen"
   },
 
   "HANGAR": {

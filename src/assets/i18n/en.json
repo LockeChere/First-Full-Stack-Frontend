@@ -31,7 +31,9 @@
     "NOSHIPS": "No ships found",
     "NOUSER": "No user found",
     "VEHICLES": "My Ships",
-    "ACTIVERESERVE": "Active Reservations"
+    "ACTIVERESERVE": "Active Reservations",
+    "REGISTER": "Register",
+    "LOGIN": "Login"
   },
 
   "HANGAR": {
