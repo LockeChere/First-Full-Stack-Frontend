@@ -33,7 +33,7 @@ export class MakeReservationComponent implements OnInit {
     private reservationService: ReservationService,
     private shipService: ShipService,
     private activatedRoute: ActivatedRoute,
-    private dockService: DockService 
+    private dockService: DockService
   ) {}
 
   ngOnInit(): void {
@@ -53,7 +53,7 @@ export class MakeReservationComponent implements OnInit {
     });
     this.activatedRoute.queryParams.subscribe(params => {
       const dockId = params['dockId'];
-      this.loadDockSize(dockId);  
+      this.loadDockSize(dockId);
       this.checkoutFormGroup.get('reservation.dockId')?.setValue(Number(dockId));
     });
     this.loadUserShips();
@@ -68,12 +68,32 @@ export class MakeReservationComponent implements OnInit {
   loadDockSize(dockId: number): void {
     this.dockService.getDockById(dockId).subscribe({
       next: (dock) => {
-        this.selectedDockSize = dock.size;  
+        this.selectedDockSize = dock.size;
       },
       error: (err) => {
         console.error('Fout bij ophalen dock:', err);
       }
     });
+  }
+
+  hasReservedNeighborDocks(dockId: number): boolean {
+    dockId += 1;
+    const allDocks = this.dockService.getDocks();
+    const currentDock = allDocks.find(d => d.id === dockId);
+
+    if (!currentDock) {
+      console.warn(`Dock with ID ${dockId} not found.`);
+      return false;
+    }
+
+    const neighbors = allDocks.filter(dock =>
+      dock.level === currentDock.level &&
+      (dock.id === dockId - 1 || dock.id === dockId + 1)
+    );
+
+    console.log(neighbors);
+
+    return neighbors.some(d => d.maintenance);
   }
 
   loadUserShips(): void {
@@ -89,51 +109,51 @@ export class MakeReservationComponent implements OnInit {
 
   onSubmit() {
     console.log('Form valid:', this.checkoutFormGroup.valid);
-  
+
     Object.keys(this.checkoutFormGroup.controls).forEach((key) => {
       const control = this.checkoutFormGroup.get(key);
       if (control?.invalid) {
         console.log(`${key} is invalid:`, control.errors);
       }
     });
-  
+
     if (this.checkoutFormGroup.invalid) {
       this.checkoutFormGroup.markAllAsTouched();
       return;
     }
-  
+
     // Haal de reservation form group op en controleer of deze bestaat
     const reservationFormGroup = this.checkoutFormGroup.get('reservation');
     console.log('Reservation form group:', reservationFormGroup);  // Voeg deze regel toe
-  
+
     if (!reservationFormGroup) {
       console.error('Fout: reservation form group is null');
       return;
     }
-  
+
     const shipId = Number(reservationFormGroup.get('shipId')?.value);
     const dockId = Number(reservationFormGroup.get('dockId')?.value);
     const startTime = reservationFormGroup.get('startTime')?.value;
     const endTime = reservationFormGroup.get('endTime')?.value;
-    
+
     // Functie om de tijd te formatteren naar "YYYY-MM-DDTHH:MM:00"
     function formatDateToLocalDateTimeWithoutSeconds(date: string): string {
       const d = new Date(date);
       return d.getFullYear() + '-' +
-        String(d.getMonth() + 1).padStart(2, '0') + '-' + 
-        String(d.getDate()).padStart(2, '0') + 'T' + 
-        String(d.getHours()).padStart(2, '0') + ':' + 
+        String(d.getMonth() + 1).padStart(2, '0') + '-' +
+        String(d.getDate()).padStart(2, '0') + 'T' +
+        String(d.getHours()).padStart(2, '0') + ':' +
         String(d.getMinutes()).padStart(2, '0') + ':00'; // Geen seconden
     }
-    
+
     // Conversie naar gewenst formaat
     const formattedStartTime = formatDateToLocalDateTimeWithoutSeconds(startTime);
     const formattedEndTime = formatDateToLocalDateTimeWithoutSeconds(endTime);
-    
-  
+
+
     console.log('Formatted StartTime:', formattedStartTime);
     console.log('Formatted EndTime:', formattedEndTime);
-  
+
     if (!shipId || !dockId || !formattedStartTime || !formattedEndTime) {
       console.error('Fout: Niet alle velden zijn ingevuld', {
         shipId,
@@ -144,33 +164,33 @@ export class MakeReservationComponent implements OnInit {
       alert('Niet alle velden zijn ingevuld!');
       return;
     }
-  
+
     const reservation: Reservation = {
       shipId,
       dockId,
       startTime: formattedStartTime,
       endTime: formattedEndTime,
     };
-  
+
     console.log('📦 Verzenden naar backend (reservation):', reservation);
-  
+
     this.reservationService.createReservation(reservation).subscribe({
       next: (response) => {
         console.log('✅ Reservering gelukt:', response);
-    
+
         Swal.fire({
           iconHtml: '<img src="https://path/to/space-icon.png" style="width: 50px; height: 50px;" />',
           title: 'Reservation was successfully created!',
           text: 'You have successfully docked your spaceship! Ready for the next adventure.',
           confirmButtonText: 'Go to Confirmation',
-          confirmButtonColor: '#1e3a8a',  
-          background: '#111',  
-          color: '#fff',  
-          backdrop: 'rgba(0, 0, 0, 0.5)',  
+          confirmButtonColor: '#1e3a8a',
+          background: '#111',
+          color: '#fff',
+          backdrop: 'rgba(0, 0, 0, 0.5)',
           showCancelButton: false,
           allowOutsideClick: false,
           customClass: {
-            popup: 'space-popup',  
+            popup: 'space-popup',
           }
         }).then((result) => {
           if (result.isConfirmed) {
@@ -184,9 +204,9 @@ export class MakeReservationComponent implements OnInit {
       },
     });
   }
-  
-  
-  
-  
-  
+
+
+
+
+
 }

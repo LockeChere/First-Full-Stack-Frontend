@@ -58,5 +58,10 @@
     "START": "Begindatum",
     "END":"Einddatum",
     "CREATE":"Reserveer"
+  },
+
+  "ADMIN": {
+    "RESERVATIONTITLE": "Reserveringen",
+    "RESERVATION": "Reservatie {{id}}: eindigt op {{endTime}}"
   }
 }
