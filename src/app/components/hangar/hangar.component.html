@@ -30,10 +30,10 @@
       {{ 'HANGAR.END_TIME' | translate }}:
       {{ selectedReservation?.endTime }}
     </p>
-    <button (click)="closeDetails()">
+    <button class="close-btn" (click)="closeDetails()">
       X
     </button>
-    <button (click)="reserveDockPopUp()">
+    <button class="reserve-btn" (click)="reserveDockPopUp()">
       +
     </button>
   </section>
