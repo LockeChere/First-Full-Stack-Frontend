@@ -7,6 +7,7 @@ import {TranslatePipe} from '@ngx-translate/core';
 import translate from 'translate';
 import {Reservation} from '../../models/reservation';
 import {ReservationService} from '../../services/reservation.service';
+import {AuthService} from '../../services/auth.service';
 
 
 @Component({
@@ -24,6 +25,7 @@ export class HangarComponent {
   private router = inject(Router);
   private reservationService = inject(ReservationService);
   protected docksSignal = this.dockService.getDocks;
+  protected authService = inject(AuthService);
   protected docks: Dock[] = [];
 
   selectedReservation: Reservation | null = null;
@@ -50,10 +52,6 @@ export class HangarComponent {
       }
     });
   }
-
-  // reserveDock(dockId: number){
-  //   this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
-  // } //DEZE MOET
 
   reserveDock(dockId: number) {
     const dock = this.docks.find(dock => dock.id === dockId);
@@ -82,7 +80,6 @@ export class HangarComponent {
       this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
     }
   }
-
 
   reserveDockPopUp() {
     if (!this.selectedReservation) { return; }

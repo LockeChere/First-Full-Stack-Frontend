@@ -30,6 +30,9 @@
       {{ 'HANGAR.END_TIME' | translate }}:
       {{ selectedReservation?.endTime }}
     </p>
+    <div *ngIf="this.authService.isAdmin" class="admin">
+      <p>Ship id: {{ selectedReservation?.shipId }}</p>
+    </div>
     <button class="close-btn" (click)="closeDetails()">
       X
     </button>
