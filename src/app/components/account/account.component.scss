@@ -10,6 +10,7 @@
     display: flex;
     gap: 1rem;
     margin-bottom: 2rem;
+    
 
     button {
       background: #737373;
@@ -18,8 +19,10 @@
       padding: 0.5rem 1rem;
       color: #fff;
       font-weight: 600;
+      font-family: 'Star Jedi', sans-serif;
       cursor: pointer;
       position: relative;
+      cursor: url('/assets/images/spaceship-cursor.png') 16 16, pointer;
 
       &.active {
         background: #8a8a8a;
@@ -34,6 +37,7 @@
     border-radius: 8px;
     background-color: rgba(255, 255, 255, 0.1);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    
 
     .account-header {
       text-align: center;

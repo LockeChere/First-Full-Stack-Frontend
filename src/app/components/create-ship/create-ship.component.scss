@@ -33,6 +33,7 @@ input[type="checkbox"] {
   border-radius: 50%; /* Maak de checkboxen rond */
   background-color: #333;
   border: 2px solid #00adb5;
+  cursor: url('/assets/images/spaceship-cursor.png') 16 16, pointer;
 }
 
 label {
