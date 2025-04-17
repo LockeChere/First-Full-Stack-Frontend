@@ -38,23 +38,29 @@ export class HangarComponent {
       const docks = this.docksSignal();
 
       if (docks.length > 0) {
-        this.docks = docks;
-        for (const dock of this.docks) {
-          this.reservationService.getActiveReservationByDockId(dock.id).subscribe({
-            next: (resData) => {
-              if (resData.length > 0) {
-                dock.currentReservation = resData[0];
-                if (dock.currentShip?.carryingDangerous) {
-                  this.dockService.setDockToDangerous(dock.id + 1);
-                  this.dockService.setDockToDangerous(dock.id - 1);
-                }
-              }
-            }
-          });
-        }
-        console.log('Docks loaded:', this.docks);
+        this.loadReservationsOnce(docks); // One-time setup
       }
     });
+  }
+
+  private loadReservationsOnce(docks: Dock[]) {
+    this.docks = docks;
+
+    for (const dock of this.docks) {
+      this.reservationService.getActiveReservationByDockId(dock.id).subscribe({
+        next: (resData) => {
+          if (resData.length > 0) {
+            dock.currentReservation = resData[0];
+            if (dock.currentShip?.carryingDangerous) {
+              this.dockService.setDockToDangerous(dock.id + 1);
+              this.dockService.setDockToDangerous(dock.id - 1);
+            }
+          }
+        }
+      });
+    }
+
+    console.log('Docks loaded:', this.docks);
   }
 
   reserveDock(dockId: number) {
