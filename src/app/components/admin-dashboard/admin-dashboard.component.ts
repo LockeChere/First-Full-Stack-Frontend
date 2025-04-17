@@ -25,7 +25,7 @@ export class AdminDashboardComponent {
 
   manageDocks() {
     console.log('Docks beheren');
-    this.router.navigate(['/manage-docks']);
+    this.router.navigate(['/dock-information']);
   }
 
 

@@ -12,6 +12,7 @@ import { CreateShipComponent } from './components/create-ship/create-ship.compon
 import { MakeReservationComponent } from './components/make-reservation/make-reservation.component';
 import { RegisterComponent } from './components/register/register.component';
 import { AdminReservationControlComponent } from './components/admin-reservation-control/admin-reservation-control.component';
+import { DockInfoComponent } from './components/dock-info/dock-info.component';
 // import {RegisterComponent} from './components/register/register.component';
 
 const canAccesLogin: CanMatchFn =(route, segments) => {
@@ -29,6 +30,7 @@ function sendToLoginPage(authService: AuthService, injector: Injector) {
 }
 
 export const routes: Routes = [
+  { path: 'dock-information', component: DockInfoComponent, canActivate: [AdminGuard] },
   { path: 'manage-reservations', component: AdminReservationControlComponent, canActivate: [AdminGuard] },
   { path: 'register', component: RegisterComponent },
   { path: 'create-ship', component: CreateShipComponent },

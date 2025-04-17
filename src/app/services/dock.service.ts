@@ -1,8 +1,9 @@
 import {DestroyRef, inject, Injectable, signal} from '@angular/core';
 import {Dock} from '../models/dock.model';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import { Observable } from 'rxjs';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,7 @@ export class DockService {
   private apiUrl = environment.apiUrl;
   private dockUrl = `${this.apiUrl}/docks`;
 
-  constructor() {
+  constructor(private authService: AuthService) {
     const subscription = this.httpClient
       .get<Dock[]>(this.apiUrl + '/docks')
       .subscribe({
@@ -27,6 +28,19 @@ export class DockService {
     this.destroyRef.onDestroy(() => {
       subscription.unsubscribe();
     });
+  }
+  releaseDock(id: number): Observable<string> {
+    const token = this.authService.getToken!;
+  
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+  
+    return this.httpClient.delete<string>(`${this.apiUrl}/docks/release-dock?id=${id}`, { headers });
+  }
+
+  getAllDocks(): Observable<Dock[]> {
+    return this.httpClient.get<Dock[]>(this.dockUrl);
   }
 
   getDockById(theDockId: number): Observable<Dock> {
@@ -40,5 +54,9 @@ export class DockService {
 
   returnFilteredDocks(currentLevel: number) {
     return this.docks().filter(dock => dock.level === currentLevel);
+  }
+
+  setDockToMaintenance(id: number): Observable<string> {
+    return this.httpClient.put<string>(`${this.dockUrl}/on-maintenance?id=${id}`, {});
   }
 }
