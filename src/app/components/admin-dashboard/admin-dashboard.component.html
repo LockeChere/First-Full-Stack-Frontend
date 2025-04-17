@@ -1,6 +1,7 @@
 <div class="reservations">
+  <h1 class="title">{{ 'ADMIN.RESERVATIONTITLE' | translate }}</h1>
   @for (reservation of allReservations; track reservation.id) {
-    <p>Reservation: {{reservation.id}} that ends at {{reservation.endTime}}</p>
-    <button (click)="deleteReservation(reservation.id!)">X</button>
+    <p>{{ 'ADMIN.RESERVATION' | translate:{ id: reservation.id, endTime: reservation.endTime } }}</p>
+    <button class="delete-btn" (click)="deleteReservation(reservation.id!)">X</button>
   }
 </div>

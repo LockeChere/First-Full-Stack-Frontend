@@ -2,10 +2,13 @@ import {Component, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {AdminService} from '../../services/admin.service';
 import {Reservation} from '../../models/reservation';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [],
+  imports: [
+    TranslatePipe
+  ],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.scss'
 })
