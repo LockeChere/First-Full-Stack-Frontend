@@ -12,9 +12,9 @@
     <select formControlName="shipId" class="select-field">
       <option *ngFor="let ship of userShips"
               [value]="ship.id"
-              [disabled]="(selectedDockSize && ship.size !== selectedDockSize) || (ship.carryingDangerous && hasReservedNeighborDocks(ship.id))">
+              [disabled]="(selectedDockSize && ship.size !== selectedDockSize) || (ship.carryingDangerous && hasReservedNeighborDocks(ship.id)) || ( shipHasReservation(ship.id))">
               ID: {{ ship.id }}, Size: {{ ship.size }}
-        {{ (selectedDockSize && ship.size !== selectedDockSize) || (ship.carryingDangerous && hasReservedNeighborDocks(ship.id))  ? ' (unavailable)' : '' }}
+        {{ (selectedDockSize && ship.size !== selectedDockSize) || (ship.carryingDangerous && hasReservedNeighborDocks(ship.id)) || ( shipHasReservation(ship.id))  ? ' (unavailable)' : '' }}
       </option>
     </select>
 
