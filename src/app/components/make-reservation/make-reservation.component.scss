@@ -1,9 +1,9 @@
 .reservation-form {
   display: grid;
-  grid-template-columns: 1fr; 
-  gap: 1rem; 
+  grid-template-columns: 1fr;
+  gap: 1rem;
   max-width: 500px; /* Maximaal formaat van het formulier */
-  margin: 0 auto; 
+  margin: 0 auto;
   margin-top: 30px;
   color: #ffffff;
   padding: 2rem;
@@ -51,8 +51,12 @@ label {
   width: 98%;
 }
 
-.submit-btn {
-  width: 100%;
+.submit-cancel {
+
+}
+
+.submit-btn, .cancel-btn {
+  width: 14rem;
   padding: 0.8rem;
   background-color: #00adb5;
   border: none;
@@ -60,6 +64,7 @@ label {
   color: #ffffff;
   font-weight: bold;
   margin-top: 10px;
+  margin-left: 15px;
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.3s ease;
