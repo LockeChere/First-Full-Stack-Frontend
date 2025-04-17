@@ -36,9 +36,9 @@ export class CreateShipComponent {
     console.log('Formulierwaarden:', this.shipForm.value);
   
     const newShip: Ship = {
-      imgUrl: this.shipForm.value.imgUrl,         // 1. imgUrl
+      imgUrl: this.shipForm.value.imgUrl,        // 1. imgUrl moet naar imgUrl
       shipTypeId: this.shipForm.value.shipTypeId, // 2. shipTypeId
-      size: this.shipForm.value.size,             // 3. size
+      size: this.shipForm.value.size,            // 3. size moet naar size
       carryingDangerous: !!this.shipForm.value.carryingDangerous
     };
   
@@ -64,6 +64,8 @@ export class CreateShipComponent {
   
     this.shipForm.reset();
   }
+  
+  
   
   
   
