@@ -18,10 +18,10 @@ input[type="text"], input[type="url"], input[type="number"], input[type="checkbo
   width: 100%;
   padding: 18px;
   margin: 15px 0;
-  border: 2px solid #00adb5; 
-  border-radius: 30px; 
-  font-size: 18px; 
-  font-weight: 500; 
+  border: 2px solid #00adb5;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: 500;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   background-color: #333; /* Donkere achtergrondkleur voor inputvelden */
   color: #f0f0f0; /* Lichte tekstkleur voor contrast */
@@ -51,7 +51,7 @@ select {
   margin: 12px 0;
   border-radius: 30px;
   background-color: #333;
-  border: 2px solid #00adb5; 
+  border: 2px solid #00adb5;
   color: #f0f0f0;
   font-size: 18px;
   font-weight: 500;
@@ -64,12 +64,12 @@ select:focus {
   outline: none;
 }
 
-button[type="submit"] {
+button[type="submit"], [type="button"] {
   background-color: #00adb5;
   color: white;
-  padding: 18px 24px; 
+  padding: 18px 24px;
   border: none;
-  border-radius: 30px; 
+  border-radius: 30px;
   font-size: 20px;
   cursor: pointer;
   font-family: 'Star Jedi', sans-serif;
@@ -89,14 +89,14 @@ button[type="submit"]:disabled {
 
 input[formControlName="imgUrl"] {
   width: 93%;
-  padding: 16px; 
-  margin: 12px 0; 
-  border-radius: 30px; 
-  background-color: #333; 
-  border: 2px solid #00adb5; 
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 30px;
+  background-color: #333;
+  border: 2px solid #00adb5;
   color: #f0f0f0;
-  font-size: 18px; 
-  font-weight: 500; 
+  font-size: 18px;
+  font-weight: 500;
   font-family: 'Star Jedi', sans-serif;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -104,13 +104,19 @@ input[formControlName="imgUrl"] {
 
 input[type="text"]:focus {
   border-color: #00adb5; /* Ruimteblauwe focusrand */
-  box-shadow: 0 0 8px rgba(0, 173, 181, 0.7); 
+  box-shadow: 0 0 8px rgba(0, 173, 181, 0.7);
   outline: none;
 }
 
 
 input[type="checkbox"] {
   margin: 0 10px;
-  transform: scale(1.2); 
+  transform: scale(1.2);
   margin-left: 15px
+}
+
+.submit-cancel button {
+  display: inline-block;
+  margin-right: 0.5rem;
+  width: 18rem;
 }

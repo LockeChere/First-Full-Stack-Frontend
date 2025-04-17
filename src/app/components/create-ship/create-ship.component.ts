@@ -72,7 +72,7 @@ export class CreateShipComponent {
     console.log('🧹 Formulier gereset');
   }
 
-
-
-
+  goToAccount() {
+    this.router.navigate(['/account']);
+  }
 }

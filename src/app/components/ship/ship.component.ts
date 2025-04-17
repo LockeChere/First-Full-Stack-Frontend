@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './ship.component.scss'
 })
 export class ShipComponent {
-  ships: any[] = []; 
+  ships: any[] = [];
   user: any = {};
 
   constructor(private shipService: ShipService) {}
@@ -19,7 +19,10 @@ export class ShipComponent {
   ngOnInit(): void {
     this.shipService.loadMyShips().subscribe(
       (data) => {
-        this.ships = data; 
+        this.ships = data;
+        for(const ship of this.ships) {
+          console.log(ship);
+        }
       },
       (error) => {
         console.error('Error while retrieving ships:', error);

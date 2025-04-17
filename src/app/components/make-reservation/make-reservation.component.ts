@@ -94,6 +94,11 @@ export class MakeReservationComponent implements OnInit {
     return neighbors.some(d => d.currentReservation !== null);
   }
 
+  shipHasReservation(shipId: number): boolean {
+    const docks: any[] = this.dockService.getDocks();
+    return docks.some(dock => dock.currentShip?.id === shipId);
+  }
+
   loadUserShips(): void {
     this.shipService.loadMyShips().subscribe({
       next: (ships) => {
@@ -201,6 +206,10 @@ export class MakeReservationComponent implements OnInit {
         alert('Reservering is mislukt: ' + err.error.message);
       },
     });
+  }
+
+  goToHangar() {
+    this.router.navigate(['']);
   }
 
 
