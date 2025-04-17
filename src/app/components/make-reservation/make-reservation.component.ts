@@ -50,7 +50,6 @@ export class MakeReservationComponent implements OnInit {
         endTime: new FormControl('', [Validators.required]),
       }),
     });
-        // Haal de dockId op uit de query parameters
     this.activatedRoute.queryParams.subscribe(params => {
       const dockId = params['dockId'];
       this.loadDockSize(dockId);  
@@ -71,12 +70,9 @@ export class MakeReservationComponent implements OnInit {
   }
 
   loadDockSize(dockId: number): void {
-    // Je zou hier je API kunnen aanroepen om het dock te vinden met de bijbehorende grootte
-    // Dit is een voorbeeld:
-    // Stel dat je een service hebt die de dock-informatie teruggeeft
     this.dockService.getDockById(dockId).subscribe({
       next: (dock) => {
-        this.selectedDockSize = dock.size;  // Stel de geselecteerde dock-grootte in
+        this.selectedDockSize = dock.size;  
       },
       error: (err) => {
         console.error('Fout bij ophalen dock:', err);
@@ -96,29 +92,76 @@ export class MakeReservationComponent implements OnInit {
   }
 
   onSubmit() {
+    console.log('Form valid:', this.checkoutFormGroup.valid);
+  
+    Object.keys(this.checkoutFormGroup.controls).forEach((key) => {
+      const control = this.checkoutFormGroup.get(key);
+      if (control?.invalid) {
+        console.log(`${key} is invalid:`, control.errors);
+      }
+    });
+  
     if (this.checkoutFormGroup.invalid) {
       this.checkoutFormGroup.markAllAsTouched();
       return;
     }
-
+  
+    // Haal de reservation form group op en controleer of deze bestaat
     const reservationFormGroup = this.checkoutFormGroup.get('reservation');
-
+    console.log('Reservation form group:', reservationFormGroup);  // Voeg deze regel toe
+  
+    if (!reservationFormGroup) {
+      console.error('Fout: reservation form group is null');
+      return;
+    }
+  
+    const shipId = reservationFormGroup.get('shipId')?.value;
+    const dockId = reservationFormGroup.get('dockId')?.value;
+    const startTime = reservationFormGroup.get('startTime')?.value;
+    const endTime = reservationFormGroup.get('endTime')?.value;
+  
+    // Conversie naar ISO-formaat (LocalDateTime wordt verwacht door de backend)
+    const formattedStartTime = new Date(startTime).toISOString();
+    const formattedEndTime = new Date(endTime).toISOString();
+  
+    console.log('Formatted StartTime:', formattedStartTime);
+    console.log('Formatted EndTime:', formattedEndTime);
+  
+    if (!shipId || !dockId || !formattedStartTime || !formattedEndTime) {
+      console.error('Fout: Niet alle velden zijn ingevuld', {
+        shipId,
+        dockId,
+        formattedStartTime,
+        formattedEndTime,
+      });
+      alert('Niet alle velden zijn ingevuld!');
+      return;
+    }
+  
+    // Als alles ingevuld is, maak je het reservation object
     const reservation: Reservation = {
-      shipId: reservationFormGroup?.get('shipId')?.value,
-      dockId: reservationFormGroup?.get('dockId')?.value,
-      startTime: reservationFormGroup?.get('startTime')?.value,
-      endTime: reservationFormGroup?.get('endTime')?.value,
+      shipId,
+      dockId,
+      startTime: formattedStartTime,
+      endTime: formattedEndTime,
     };
-
+  
+    console.log('📦 Verzenden naar backend (reservation):', reservation);
+  
     this.reservationService.createReservation(reservation).subscribe({
       next: (response) => {
         console.log('✅ Reservering gelukt:', response);
         this.router.navigateByUrl('/confirmation');
       },
       error: (err) => {
-        console.error('Fout bij reservering:', err);
+        console.error('❌ Fout bij reservering:', err);
         alert('Reservering is mislukt: ' + err.error.message);
       },
     });
   }
+  
+  
+  
+  
+  
 }

@@ -64,14 +64,14 @@ label {
   cursor: pointer;
   transition: background-color 0.3s ease;
 
-  &:hover:not(:disabled) {
-    background-color: #00cfd1;
-  }
+  // &:hover:not(:disabled) {
+  //   background-color: #00cfd1;
+  // }
 
-  &:disabled {
-    background-color: #393e46;
-    cursor: not-allowed;
-  }
+  // &:disabled {
+  //   background-color: #393e46;
+  //   cursor: not-allowed;
+  // }
 }
 
 .error {

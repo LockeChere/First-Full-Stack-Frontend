@@ -31,29 +31,41 @@ export class CreateShipComponent {
       shipTypeId: [null, Validators.required]})
   }
 
-  addShip(): void{
+  addShip(): void {
+    // Log de ruwe formwaarden
+    console.log('Formulierwaarden:', this.shipForm.value);
+  
     const newShip: Ship = {
-      size: this.shipForm.value.size,
-      imgUrl: this.shipForm.value.imgUrl,
-      carryingDangerous: this.shipForm.value.carryingDangerous,
-      shipTypeId: this.shipForm.value.shipTypeId
-    }
-    console.log('Product JSON:', JSON.stringify(newShip));
-
+      imgUrl: this.shipForm.value.imgUrl,         // 1. imgUrl
+      shipTypeId: this.shipForm.value.shipTypeId, // 2. shipTypeId
+      size: this.shipForm.value.size,             // 3. size
+      carryingDangerous: !!this.shipForm.value.carryingDangerous
+    };
+  
+    // Log het ship-object
+    console.log('Nieuw schip object:', newShip);
+    console.log('JSON verzonden naar backend:', JSON.stringify(newShip, null, 2));
+  
     this.shipService.addShip(newShip).subscribe(
       () => {
+        console.log('✅ Schip succesvol aangemaakt!');
         alert('Ship successfully created!');
         this.router.navigate(['/account']);
         this.shipForm.reset();
       },
       (error) => {
-        console.error('Error adding ship:', error);
+        console.error('❌ Fout bij het aanmaken van schip:', error);
         alert('Error creating ship!');
       }
     );
   
     this.ships.push(newShip);
+    console.log('📦 Nieuw schip toegevoegd aan lokale lijst:', this.ships);
+  
     this.shipForm.reset();
   }
+  
+  
+  
 
 }
