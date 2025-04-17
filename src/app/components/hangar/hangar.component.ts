@@ -57,19 +57,26 @@ export class HangarComponent {
 
   reserveDock(dockId: number) {
     const dock = this.docks.find(dock => dock.id === dockId);
-    if (dock?.currentReservation !== null) {
-      this.reservationService.getActiveReservationByDockId(dock.id)
-        .subscribe(reservationList => {
-          const reservation = reservationList.find((reservation: any) => reservation.dockId === dockId);
-          if (reservation) {
-            this.selectedReservation = reservation;
-            this.showReservationDetails = true;
-          } else {
-            this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
-          }
-        });
+    
+    // Controleer of dock bestaat voordat je verder gaat
+    if (dock) {
+      if (dock.currentReservation !== null) {
+        this.reservationService.getActiveReservationByDockId(dock.id)
+          .subscribe(reservationList => {
+            const reservation = reservationList.find((reservation: any) => reservation.dockId === dockId);
+            if (reservation) {
+              this.selectedReservation = reservation;
+              this.showReservationDetails = true;
+            } else {
+              this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
+            }
+          });
+      } else {
+        this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
+      }
     } else {
-      this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
+      console.error('Dock niet gevonden!');
+      // Optioneel: Geef een foutmelding weer aan de gebruiker als dock niet bestaat
     }
   }
   
