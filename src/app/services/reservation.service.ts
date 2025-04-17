@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 })
 export class ReservationService {
   private apiUrl = environment.apiUrl;
-  
+
   constructor(private httpClient: HttpClient) {}
 
   createReservation(reservation: Reservation): Observable<any> {
@@ -18,6 +18,10 @@ export class ReservationService {
 
   loadMyReservations(): Observable<any> {
     return this.httpClient.get<any>(`${this.apiUrl}/reservation/my-reservation`);
+  }
+
+  getActiveReservationByDockId(dockId: number) {
+    return this.httpClient.get<Reservation[]>(`${this.apiUrl}/reservation/active/dock/${dockId}`);
   }
 
 }

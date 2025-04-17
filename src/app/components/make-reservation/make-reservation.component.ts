@@ -91,8 +91,6 @@ export class MakeReservationComponent implements OnInit {
       (dock.id === dockId - 1 || dock.id === dockId + 1)
     );
 
-    console.log(neighbors);
-
     return neighbors.some(d => d.maintenance);
   }
 

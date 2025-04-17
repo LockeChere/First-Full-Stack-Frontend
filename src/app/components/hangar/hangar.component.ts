@@ -5,6 +5,7 @@ import {Dock} from '../../models/dock.model';
 import { Router } from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import translate from 'translate';
+import {ReservationService} from '../../services/reservation.service';
 
 
 @Component({
@@ -19,6 +20,7 @@ import translate from 'translate';
 })
 export class HangarComponent {
   private dockService = inject(DockService)
+  private reservationService = inject(ReservationService)
   private router = inject(Router);
   protected docksSignal = this.dockService.getDocks;
   protected docks: Dock[] = [];
@@ -31,8 +33,17 @@ export class HangarComponent {
       const docks = this.docksSignal();
 
       if (docks.length > 0) {
-        console.log('Docks loaded:', docks);
         this.docks = docks;
+        console.log('Docks loaded:', this.docks);
+        for (const dock of this.docks) {
+          this.reservationService.getActiveReservationByDockId(dock.id).subscribe({
+            next: (resData) => {
+              if (resData.length > 0) {
+                dock.currentReservation = resData[0];
+              }
+            }
+          });
+        }
       }
     });
   }
