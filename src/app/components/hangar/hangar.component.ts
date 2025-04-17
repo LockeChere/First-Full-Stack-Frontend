@@ -58,7 +58,7 @@ export class HangarComponent {
   reserveDock(dockId: number) {
     const dock = this.docks.find(dock => dock.id === dockId);
     if (dock?.currentReservation !== null) {
-      this.reservationService.getActiveReservationByDockId(dock.id)
+      this.reservationService.getActiveReservationByDockId(dock!.id)
         .subscribe(reservationList => {
           const reservation = reservationList.find((reservation: any) => reservation.dockId === dockId);
           if (reservation) {

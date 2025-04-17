@@ -34,7 +34,7 @@ export class CreateShipComponent {
   addShip(): void {
     // Log de formulierwaarden om te zien wat er ingevuld is
     console.log('Formulierwaarden:', this.shipForm.value);
-  
+
     // Maak het nieuwe schip object op basis van de formulierdata
     const newShip: Ship = {
       imgUrl: this.shipForm.value.imgUrl,
@@ -42,14 +42,14 @@ export class CreateShipComponent {
       carryingDangerous: !!this.shipForm.value.carryingDangerous,  // Zet om naar een boolean
       shipTypeId: this.shipForm.value.shipTypeId
     };
-  
+
     // Log het nieuw gemaakte schip object
     console.log('Nieuw schip object:', newShip);
-    
+
     // Log de JSON data die naar de backend wordt gestuurd
-    const jsonData = JSON.stringify(newShip, null, 2);
-    console.log('JSON verzonden naar backend:', jsonData);
-  
+    const jsonData = JSON.stringify(newShip);
+    console.log('JSON verzonden naar backend:', newShip);
+
     // Stuur het nieuwe schip naar de backend via de service
     this.shipService.addShip(newShip).subscribe(
       (response) => {
@@ -62,17 +62,17 @@ export class CreateShipComponent {
         alert('Error creating ship!');  // Toon een foutmelding als het misgaat
       }
     );
-  
+
     // Voeg het schip toe aan de lokale lijst van schepen
     this.ships.push(newShip);
     console.log('📦 Nieuw schip toegevoegd aan lokale lijst:', this.ships);
-  
+
     // Reset het formulier na het toevoegen van het schip
     this.shipForm.reset();
     console.log('🧹 Formulier gereset');
   }
-  
-  
-  
+
+
+
 
 }
