@@ -1,10 +1,11 @@
 import {Component, effect, inject} from '@angular/core';
 import {DockService} from '../../services/dock.service';
-import {NgStyle} from '@angular/common';
+import {NgIf, NgStyle} from '@angular/common';
 import {Dock} from '../../models/dock.model';
 import { Router } from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import translate from 'translate';
+import {Reservation} from '../../models/reservation';
 import {ReservationService} from '../../services/reservation.service';
 
 
@@ -13,18 +14,20 @@ import {ReservationService} from '../../services/reservation.service';
   imports: [
     NgStyle,
     TranslatePipe,
-
-],
+    NgIf,
+  ],
   templateUrl: './hangar.component.html',
   styleUrl: './hangar.component.scss'
 })
 export class HangarComponent {
   private dockService = inject(DockService)
-  private reservationService = inject(ReservationService)
   private router = inject(Router);
+  private reservationService = inject(ReservationService);
   protected docksSignal = this.dockService.getDocks;
   protected docks: Dock[] = [];
 
+  selectedReservation: Reservation | null = null;
+  showReservationDetails = false;
   currentLevel: number = 1;
 
 

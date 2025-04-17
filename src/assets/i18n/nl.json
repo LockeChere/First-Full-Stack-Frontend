@@ -39,7 +39,9 @@
     "true": "Buiten gebruik",
     "false": "Operationeel",
     "LEVEL1": "Niveau 1",
-    "LEVEL2": "Niveau 2"
+    "LEVEL2": "Niveau 2",
+    "RESERVATION_DETAILS": "Reservatie",
+    "END_TIME": "Eind tijd"
   },
 
   "CREATE": {
@@ -61,7 +63,7 @@
   },
 
   "ADMIN": {
-    "RESERVATIONTITLE": "Reserveringen",
+    "RESERVATION_TITLE": "Reserveringen",
     "RESERVATION": "Reservatie {{id}}: eindigt op {{endTime}}"
   }
 }

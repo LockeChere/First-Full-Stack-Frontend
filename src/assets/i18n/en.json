@@ -39,7 +39,9 @@
     "true": "On Maintenance",
     "false": "Operational",
     "LEVEL1": "Level 1",
-    "LEVEL2": "Level 2"
+    "LEVEL2": "Level 2",
+    "RESERVATION_DETAILS": "Reservation",
+    "END_TIME": "End time"
   },
   "CREATE": {
     "DANGEROUSWARE": "Contains dangerous goods",
@@ -60,7 +62,7 @@
   },
 
   "ADMIN": {
-    "RESERVATIONTITLE": "Reservations",
+    "RESERVATION_TITLE": "Reservations",
     "RESERVATION": "Reservation {{id}}: ends at {{endTime}}"
   }
 

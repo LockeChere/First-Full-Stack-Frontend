@@ -23,4 +23,15 @@
       </button>
     }
   </section>
+
+  <section *ngIf="showReservationDetails" class="reservation-details">
+    <h2>{{ 'HANGAR.RESERVATION_DETAILS' | translate }}</h2>
+    <p>
+      {{ 'HANGAR.END_TIME' | translate }}:
+      {{ selectedReservation?.endTime }}
+    </p>
+    <button (click)="closeDetails()">
+      X
+    </button>
+  </section>
 </main>
