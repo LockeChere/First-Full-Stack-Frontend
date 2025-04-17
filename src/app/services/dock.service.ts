@@ -21,7 +21,11 @@ export class DockService {
       .get<Dock[]>(this.apiUrl + '/docks')
       .subscribe({
         next: (resData) => {
-          this.docks.set(resData);
+          const updatedDocks = resData.map(dock => ({
+            ...dock,
+            isDangerous: false
+          }));
+          this.docks.set(updatedDocks);
         }
       });
 
@@ -31,11 +35,11 @@ export class DockService {
   }
   releaseDock(id: number): Observable<string> {
     const token = this.authService.getToken!;
-  
+
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
-  
+
     return this.httpClient.delete<string>(`${this.apiUrl}/docks/release-dock?id=${id}`, { headers });
   }
 
@@ -50,6 +54,13 @@ export class DockService {
 
   get getDocks() {
     return this.docks;
+  }
+
+  setDockToDangerous(dockId: number) {
+    const updatedDocks = this.docks().map(dock =>
+      dock.id === dockId ? { ...dock, dangerous: true } : dock
+    );
+    this.docks.set(updatedDocks);
   }
 
   returnFilteredDocks(currentLevel: number) {

@@ -15,11 +15,14 @@
         [ngStyle]="getItemStyle(dock.id, filteredDocks.length)"
         [class.maintenance]="dock.maintenance === true"
         (click)="reserveDock(dock.id)"
-        [disabled]="dock.maintenance === true">
+        [disabled]="dock.maintenance === true || dock.dangerous">
         {{dock.id}}
         {{dock.size}}
         {{ ('HANGAR.' + dock.maintenance.toString()) | translate }}
         {{dock.currentReservation != null ? "Gereserveerd" : ""}}
+        @if (dock.dangerous){
+          Dangerous!
+        }
       </button>
     }
   </section>

@@ -78,8 +78,11 @@ export class MakeReservationComponent implements OnInit {
     });
   }
 
-  hasReservedNeighborDocks(dockId: number): boolean {
-    dockId += 1;
+  hasReservedNeighborDocks(): boolean {
+    let dockId = 0;
+    this.activatedRoute.queryParams.subscribe(params => {
+      dockId = Number(params['dockId']);
+    });
     const allDocks = this.dockService.getDocks();
     const currentDock = allDocks.find(d => d.id === dockId);
 
@@ -93,7 +96,9 @@ export class MakeReservationComponent implements OnInit {
       (dock.id === dockId - 1 || dock.id === dockId + 1)
     );
 
-    return neighbors.some(d => d.currentReservation !== null);
+    console.log(neighbors);
+
+    return neighbors.some(d => d.currentShip !== null);
   }
 
   shipHasReservation(shipId: number): boolean {
