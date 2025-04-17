@@ -203,6 +203,10 @@ export class MakeReservationComponent implements OnInit {
     });
   }
 
+  goToHangar() {
+    this.router.navigate(['']);
+  }
+
 
 
 

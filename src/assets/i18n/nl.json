@@ -53,7 +53,8 @@
     "SMALL":"Klein",
     "MEDIUM":"Gemiddeld",
     "LARGE": "Groot",
-    "ADDSHIP": "Schip Toevoegen"
+    "ADDSHIP": "Schip Toevoegen",
+    "CANCEL": "Cancel"
   },
 
   "RESERVATION": {
@@ -61,7 +62,8 @@
     "MAKE": "Reserveer nu",
     "START": "Begindatum",
     "END":"Einddatum",
-    "CREATE":"Reserveer"
+    "CREATE":"Reserveer",
+    "CANCEL": "Cancel"
   },
 
   "ADMIN": {
