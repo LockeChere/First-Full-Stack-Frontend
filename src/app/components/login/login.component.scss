@@ -1,56 +1,63 @@
-:host {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1;
-}
-
-.register {
-  text-decoration: underline;
-  color: red;
-}
-
-.login-container {
+.login-form {
+  background-color: #2e2e2e;
+  border: 1px solid #4d4d4d;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 40px auto;
+  max-width: 400px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+  color: #ccc;
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  width: 50vw;
-  justify-content: center;
-  height: 100%;
+  gap: 16px;
 
-  h2 {
-    text-align: center;
-    margin-bottom: 20px;
+  &:hover {
+    transform: scale(1.01);
   }
 
-  form {
-    display: flex;
-    flex-direction: column;
+  input {
+    background-color: #1e1e1e;
+    border: 1px solid #4d4d4d;
+    border-radius: 8px;
+    padding: 12px;
+    color: #ccc;
+    font-size: 0.95em;
 
-    input {
-      padding: 8px;
-      margin-bottom: 10px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
+    &::placeholder {
+      color: #888;
     }
 
-    button {
-      padding: 8px;
-      margin-bottom: 10px;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-      background-color: #3ae3a0;
-      color: white;
+    &:focus {
+      outline: none;
+      border-color: #888;
+    }
+  }
 
-      &:hover {
-        background-color: #33d18f;
-      }
+  button {
+    background-color: #444;
+    color: #ccc;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #666;
+    }
+  }
+
+  .register {
+    font-size: 0.9em;
+    color: #aaa;
+    text-align: right;
+    text-decoration: none;
+
+    &:hover {
+      color: #fff;
     }
   }
 }

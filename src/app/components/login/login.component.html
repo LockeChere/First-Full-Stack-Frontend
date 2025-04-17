@@ -1,6 +1,6 @@
 <div class="login-container">
-  <h2>Log in</h2>
-  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+  <h2 class="section-title">Log in</h2>
+  <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onLogin()">
     <input placeholder="{{'ACCOUNT.EMAIL' | translate}}" type="text" required formControlName="email">
     <input placeholder="{{'ACCOUNT.PASSWORD' | translate}}" type="password" required formControlName="password">
     <a class="register" routerLink="/register">{{'ACCOUNT.NO_ACCOUNT' | translate}}</a>
