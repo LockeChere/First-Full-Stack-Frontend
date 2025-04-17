@@ -15,6 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ShipService } from '../../services/ship.service';
 import { DockService } from '../../services/dock.service';
 import Swal from 'sweetalert2';
+import {AuthService} from '../../services/auth.service';
 
 @Component({
   selector: 'app-make-reservation',
@@ -33,13 +34,14 @@ export class MakeReservationComponent implements OnInit {
     private reservationService: ReservationService,
     private shipService: ShipService,
     private activatedRoute: ActivatedRoute,
-    private dockService: DockService
+    private dockService: DockService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
     this.checkoutFormGroup = this.formBuilder.group({
       customer: this.formBuilder.group({
-        email: new FormControl('', [
+        email: new FormControl(this.authService.userSignal()?.email, [
           Validators.required,
           Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$'),
         ]),
