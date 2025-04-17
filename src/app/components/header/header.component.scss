@@ -10,6 +10,7 @@ header {
   color: white;
   background-color: rgb(255, 255, 255, 0.05);
 
+
   a {
     color: white;
     text-decoration: none;
@@ -20,6 +21,7 @@ header {
     display: flex;
     align-items: center;
     gap: 6px;
+    cursor: url('/assets/images/spaceship-cursor.png') 16 16, pointer;
 
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0,
