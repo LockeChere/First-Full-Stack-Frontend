@@ -15,7 +15,7 @@
         [ngStyle]="getItemStyle(dock.id, filteredDocks.length)"
         [class.maintenance]="dock.maintenance === true"
         (click)="reserveDock(dock.id)"
-        [disabled]="dock.maintenance === true || dock.currentReservation">
+        [disabled]="dock.maintenance === true">
         {{dock.id}}
         {{dock.size}}
         {{ ('HANGAR.' + dock.maintenance.toString()) | translate }}
@@ -32,6 +32,9 @@
     </p>
     <button (click)="closeDetails()">
       X
+    </button>
+    <button (click)="reserveDockPopUp()">
+      +
     </button>
   </section>
 </main>
