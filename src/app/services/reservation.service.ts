@@ -13,7 +13,7 @@ export class ReservationService {
   constructor(private httpClient: HttpClient) {}
 
   createReservation(reservation: Reservation): Observable<any> {
-    return this.httpClient.post(`${this.apiUrl}/reservation/create`, reservation);
+    return this.httpClient.post(`${this.apiUrl}/reservation/create-reservation`, reservation);
   }
 
   loadMyReservations(): Observable<any> {

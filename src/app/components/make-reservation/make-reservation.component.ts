@@ -14,6 +14,7 @@ import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { ShipService } from '../../services/ship.service';
 import { DockService } from '../../services/dock.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-make-reservation',
@@ -44,27 +45,22 @@ export class MakeReservationComponent implements OnInit {
         ]),
       }),
       reservation: this.formBuilder.group({
-        shipId: new FormControl(null, [Validators.required]),
-        dockId: new FormControl(null, [Validators.required]),
-        startTime: new FormControl('', [Validators.required]),
-        endTime: new FormControl('', [Validators.required]),
+        shipId: new FormControl(null),
+        dockId: new FormControl(null),
+        startTime: new FormControl(''),
+        endTime: new FormControl(''),
       }),
     });
     this.activatedRoute.queryParams.subscribe(params => {
       const dockId = params['dockId'];
       this.loadDockSize(dockId);  
+      this.checkoutFormGroup.get('reservation.dockId')?.setValue(Number(dockId));
     });
     this.loadUserShips();
 
 
   }
 
-  get firstName() {
-    return this.checkoutFormGroup.get('customer.firstName');
-  }
-  get lastName() {
-    return this.checkoutFormGroup.get('customer.lastName');
-  }
   get email() {
     return this.checkoutFormGroup.get('customer.email');
   }
@@ -115,14 +111,25 @@ export class MakeReservationComponent implements OnInit {
       return;
     }
   
-    const shipId = reservationFormGroup.get('shipId')?.value;
-    const dockId = reservationFormGroup.get('dockId')?.value;
+    const shipId = Number(reservationFormGroup.get('shipId')?.value);
+    const dockId = Number(reservationFormGroup.get('dockId')?.value);
     const startTime = reservationFormGroup.get('startTime')?.value;
     const endTime = reservationFormGroup.get('endTime')?.value;
-  
-    // Conversie naar ISO-formaat (LocalDateTime wordt verwacht door de backend)
-    const formattedStartTime = new Date(startTime).toISOString();
-    const formattedEndTime = new Date(endTime).toISOString();
+    
+    // Functie om de tijd te formatteren naar "YYYY-MM-DDTHH:MM:00"
+    function formatDateToLocalDateTimeWithoutSeconds(date: string): string {
+      const d = new Date(date);
+      return d.getFullYear() + '-' +
+        String(d.getMonth() + 1).padStart(2, '0') + '-' + 
+        String(d.getDate()).padStart(2, '0') + 'T' + 
+        String(d.getHours()).padStart(2, '0') + ':' + 
+        String(d.getMinutes()).padStart(2, '0') + ':00'; // Geen seconden
+    }
+    
+    // Conversie naar gewenst formaat
+    const formattedStartTime = formatDateToLocalDateTimeWithoutSeconds(startTime);
+    const formattedEndTime = formatDateToLocalDateTimeWithoutSeconds(endTime);
+    
   
     console.log('Formatted StartTime:', formattedStartTime);
     console.log('Formatted EndTime:', formattedEndTime);
@@ -138,7 +145,6 @@ export class MakeReservationComponent implements OnInit {
       return;
     }
   
-    // Als alles ingevuld is, maak je het reservation object
     const reservation: Reservation = {
       shipId,
       dockId,
@@ -151,7 +157,26 @@ export class MakeReservationComponent implements OnInit {
     this.reservationService.createReservation(reservation).subscribe({
       next: (response) => {
         console.log('✅ Reservering gelukt:', response);
-        this.router.navigateByUrl('/confirmation');
+    
+        Swal.fire({
+          iconHtml: '<img src="https://path/to/space-icon.png" style="width: 50px; height: 50px;" />',
+          title: 'Reservation was successfully created!',
+          text: 'You have successfully docked your spaceship! Ready for the next adventure.',
+          confirmButtonText: 'Go to Confirmation',
+          confirmButtonColor: '#1e3a8a',  
+          background: '#111',  
+          color: '#fff',  
+          backdrop: 'rgba(0, 0, 0, 0.5)',  
+          showCancelButton: false,
+          allowOutsideClick: false,
+          customClass: {
+            popup: 'space-popup',  
+          }
+        }).then((result) => {
+          if (result.isConfirmed) {
+            this.router.navigateByUrl('/account');
+          }
+        });
       },
       error: (err) => {
         console.error('❌ Fout bij reservering:', err);
