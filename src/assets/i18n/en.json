@@ -57,5 +57,10 @@
     "START": "Start Date",
     "END":"End Date",
     "CREATE":"Reserve"
+  },
+
+  "ADMIN": {
+    "RESERVATIONTITLE": "Reservations",
+    "RESERVATION": "Reservation {{id}}: ends at {{endTime}}"
   }
 }
