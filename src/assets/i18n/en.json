@@ -65,7 +65,10 @@
 
   "ADMIN": {
     "RESERVATION_TITLE": "Reservations",
-    "RESERVATION": "Reservation {{id}}: ends at {{endTime}}"
+    "RESERVATION": "Reservation {{id}}: ends at {{endTime}}",
+    "DASHBOARD": "Admin Dashboard",
+    "MANAGER": "Manage Reservations",
+    "DOCK": "Dock Information"
   }
 
   

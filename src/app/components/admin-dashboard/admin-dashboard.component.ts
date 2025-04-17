@@ -3,6 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {AdminService} from '../../services/admin.service';
 import {Reservation} from '../../models/reservation';
 import {TranslatePipe} from '@ngx-translate/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -12,35 +13,20 @@ import {TranslatePipe} from '@ngx-translate/core';
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.scss'
 })
-export class AdminDashboardComponent implements OnInit {
-  protected allReservations: Reservation[] = [];
-  constructor(private http: HttpClient, private adminService: AdminService) {
+export class AdminDashboardComponent {
+
+  allReservations: any[] = [];  
+  constructor(private router: Router){}
+
+  manageReservations() {
+    console.log('Reserveringen beheren');
+    this.router.navigate(['/manage-reservations']);
   }
 
-  ngOnInit() {
-    this.adminService.getAllReservationsSubscription().subscribe({
-      next: (resData) => {
-        this.allReservations = resData;
-        console.log(this.allReservations);
-      }
-    });
+  manageDocks() {
+    console.log('Docks beheren');
+    this.router.navigate(['/manage-docks']);
   }
 
-  deleteReservation(id: number) {
-    for (let i = 0; i < this.allReservations.length; i++) {
-      if (this.allReservations[i].id === id) {
-        this.adminService.deleteReservation(id).subscribe({
-          next: (resData) => {
-            this.allReservations.splice(i, 1);
-          }
-        });
-
-        console.log("Reservation deleted successfully");
-        return;
-      }
-    }
-
-    console.log("Could not delete reservation");
-  }
 
 }

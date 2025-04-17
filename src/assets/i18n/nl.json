@@ -66,6 +66,10 @@
 
   "ADMIN": {
     "RESERVATION_TITLE": "Reserveringen",
-    "RESERVATION": "Reservatie {{id}}: eindigt op {{endTime}}"
+    "RESERVATION": "Reservatie {{id}}: eindigt op {{endTime}}",
+    "DASHBOARD": "Admin Dashboard",
+    "MANAGER": "Reserveringen Beheren",
+    "DOCK": "Dock Informatie"
+
   }
 }
