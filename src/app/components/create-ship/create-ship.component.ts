@@ -25,44 +25,51 @@ export class CreateShipComponent {
               private shipService: ShipService,
               private router: Router){
     this.shipForm = this.fb.group({
-      size: ['', Validators.required],
       imgUrl: ['', Validators.required],
+      size: ['', Validators.required],
       carryingDangerous: ['', Validators.required],
       shipTypeId: [null, Validators.required]})
   }
 
   addShip(): void {
-    // Log de ruwe formwaarden
+    // Log de formulierwaarden om te zien wat er ingevuld is
     console.log('Formulierwaarden:', this.shipForm.value);
   
+    // Maak het nieuwe schip object op basis van de formulierdata
     const newShip: Ship = {
-      imgUrl: this.shipForm.value.imgUrl,         // 1. imgUrl
-      shipTypeId: this.shipForm.value.shipTypeId, // 2. shipTypeId
-      size: this.shipForm.value.size,             // 3. size
-      carryingDangerous: !!this.shipForm.value.carryingDangerous
+      imgUrl: this.shipForm.value.imgUrl,
+      size: this.shipForm.value.size,
+      carryingDangerous: !!this.shipForm.value.carryingDangerous,  // Zet om naar een boolean
+      shipTypeId: this.shipForm.value.shipTypeId
     };
   
-    // Log het ship-object
+    // Log het nieuw gemaakte schip object
     console.log('Nieuw schip object:', newShip);
-    console.log('JSON verzonden naar backend:', JSON.stringify(newShip, null, 2));
+    
+    // Log de JSON data die naar de backend wordt gestuurd
+    const jsonData = JSON.stringify(newShip, null, 2);
+    console.log('JSON verzonden naar backend:', jsonData);
   
+    // Stuur het nieuwe schip naar de backend via de service
     this.shipService.addShip(newShip).subscribe(
-      () => {
-        console.log('✅ Schip succesvol aangemaakt!');
+      (response) => {
+        console.log('✅ Schip succesvol aangemaakt!', response);
         alert('Ship successfully created!');
-        this.router.navigate(['/account']);
-        this.shipForm.reset();
+        this.router.navigate(['/account']);  // Navigeren naar de accountpagina
       },
       (error) => {
         console.error('❌ Fout bij het aanmaken van schip:', error);
-        alert('Error creating ship!');
+        alert('Error creating ship!');  // Toon een foutmelding als het misgaat
       }
     );
   
+    // Voeg het schip toe aan de lokale lijst van schepen
     this.ships.push(newShip);
     console.log('📦 Nieuw schip toegevoegd aan lokale lijst:', this.ships);
   
+    // Reset het formulier na het toevoegen van het schip
     this.shipForm.reset();
+    console.log('🧹 Formulier gereset');
   }
   
   

@@ -3,9 +3,9 @@
     <p class="section-subtitle">{{ 'ACCOUNT.ACTIVERESERVE' | translate }}</p>
   
     <div *ngFor="let res of activeReservations" class="reservation-card">
-      <p><strong>⛵ Ship ID:</strong> {{ res.ship?.id }}</p>
-      <p><strong>🛳 Dock ID:</strong> {{ res.dock?.id }}</p>
-      <p><strong>📅 Eindtijd:</strong> {{ res.endTime | date:'short' }}</p>
+      <p><strong>Ship ID:</strong> {{ res.ship?.id }}</p>
+      <p><strong>Dock ID:</strong> {{ res.dock?.id }}</p>
+      <p><strong>{{ 'RESERVATION.END' | translate }}:</strong> {{ res.endTime | date:'short' }}</p>
     </div>
   </section>
   

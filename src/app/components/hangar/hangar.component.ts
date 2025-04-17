@@ -50,7 +50,7 @@ export class HangarComponent {
 
   reserveDock(dockId: number){
     this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
-  }
+  } //DEZE MOET
 
   getItemStyle(index: number, totalItems: number) { // gets the angle of the rotation
     const angle = (360 / totalItems) * index;
