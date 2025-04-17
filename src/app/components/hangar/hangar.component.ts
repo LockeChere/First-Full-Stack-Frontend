@@ -83,6 +83,7 @@ export class HangarComponent {
     }
   }
 
+
   reserveDockPopUp() {
     if (!this.selectedReservation) { return; }
     const dockId = this.selectedReservation.id;
