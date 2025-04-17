@@ -94,7 +94,7 @@ $neonColors: (
   color: #000000;
   text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.688);
 
-  
+
 
   &:hover {
     background-color: #68b1c8;
@@ -171,7 +171,6 @@ $neonColors: (
     font-size: 1rem;
     font-family: 'Star Jedi', sans-serif;
     border-radius: 10px;
-    cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 0 10px rgba(0, 180, 216, 0.3);
 
@@ -189,4 +188,14 @@ $neonColors: (
     }
     cursor: url('/assets/images/spaceship-cursor.png') 16 16, pointer;
   }
+}
+
+.reservation-details {
+  width: 90%;
+  max-width: 700px;
+  padding: 2rem;
+  border: 2px solid #00bfff;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
