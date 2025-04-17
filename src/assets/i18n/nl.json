@@ -71,7 +71,7 @@
     "RESERVATION": "Reservatie {{id}}: eindigt op {{endTime}}",
     "DASHBOARD": "Admin Dashboard",
     "MANAGER": "Reserveringen Beheren",
-    "DOCK": "Dock Informatie"
+    "DOCKS": "Dock Informatie"
 
   }
 }
