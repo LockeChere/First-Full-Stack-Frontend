@@ -52,7 +52,8 @@
     "SMALL":"Small",
     "MEDIUM":"Medium",
     "LARGE": "Large",
-    "ADDSHIP": "Add Ship"
+    "ADDSHIP": "Add Ship",
+    "CANCEL": "Cancel"
   },
 
   "RESERVATION": {
@@ -60,7 +61,8 @@
     "MAKE": "Make A Reservation",
     "START": "Start Date",
     "END":"End Date",
-    "CREATE":"Reserve"
+    "CREATE":"Reserve",
+    "CANCEL": "Cancel"
   },
 
   "ADMIN": {
@@ -68,5 +70,5 @@
     "RESERVATION": "Reservation {{id}}: ends at {{endTime}}"
   }
 
-  
+
 }

@@ -8,27 +8,26 @@
     transition: transform 0.2s ease-in-out;
     color:#ccc;
   }
-  
-  
+
+
   .ship-card:hover,
   .ship-card:focus-within {
     border-color: #00adb5;
     box-shadow: 0 0 10px #00adb5;
     outline: none;
   }
-  
+
   .ship-image {
-    max-width: 100%;
+    max-width: 20rem;
     max-height: 200px;
     margin-top: 12px;
     border-radius: 8px;
     object-fit: cover;
   }
-  
+
   .section-title {
     font-size: 1.5em;
     margin-bottom: 12px;
     font-weight: 600;
     color: #333;
   }
-  
