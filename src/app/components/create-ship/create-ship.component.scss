@@ -10,6 +10,7 @@ form {
   display: flex;
   flex-direction: column;
   gap: 25px;
+  font-family: 'Star Jedi', sans-serif;
 }
 
 
@@ -71,6 +72,7 @@ button[type="submit"] {
   border-radius: 30px; 
   font-size: 20px;
   cursor: pointer;
+  font-family: 'Star Jedi', sans-serif;
   width: 100%;
   transition: background-color 0.3s ease;
   font-weight: 600;
@@ -95,6 +97,7 @@ input[formControlName="imgUrl"] {
   color: #f0f0f0;
   font-size: 18px; 
   font-weight: 500; 
+  font-family: 'Star Jedi', sans-serif;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
