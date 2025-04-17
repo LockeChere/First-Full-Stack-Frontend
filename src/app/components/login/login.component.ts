@@ -35,6 +35,7 @@ export class LoginComponent {
         this.authService.isLoggedIn.set(true);
         this.authService.checkRoleOnBackend(resData.token);
         this.router.navigate(['/']);
+        window.location.reload();
       },
       error: () => {
         this.errorMessage = 'Login failed. Please try again.';
