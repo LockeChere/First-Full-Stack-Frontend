@@ -51,9 +51,33 @@ export class HangarComponent {
     });
   }
 
-  reserveDock(dockId: number){
-    this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
-  } //DEZE MOET
+  // reserveDock(dockId: number){
+  //   this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
+  // } //DEZE MOET
+
+  reserveDock(dockId: number) {
+    const dock = this.docks.find(dock => dock.id === dockId);
+    if (dock?.currentReservation !== null) {
+      this.reservationService.getActiveReservationByDockId(dock.id)
+        .subscribe(reservationList => {
+          const reservation = reservationList.find((reservation: any) => reservation.dockId === dockId);
+          if (reservation) {
+            this.selectedReservation = reservation;
+            this.showReservationDetails = true;
+          } else {
+            this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
+          }
+        });
+    } else {
+      this.router.navigate(['/make-reservation'], { queryParams: { dockId } });
+    }
+  }
+
+  closeDetails() {
+    this.showReservationDetails = false;
+    this.selectedReservation = null;
+  }
+
 
   getItemStyle(index: number, totalItems: number) { // gets the angle of the rotation
     const angle = (360 / totalItems) * index;
