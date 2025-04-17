@@ -55,7 +55,7 @@ export class HangarComponent {
   }
 
   get filteredDocks() {
-    return this.docks.filter(dock => dock.level === this.currentLevel);
+    return this.dockService.returnFilteredDocks(this.currentLevel);
   }
 
   switchLevel(level: number): void {

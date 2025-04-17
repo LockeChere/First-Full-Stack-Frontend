@@ -1,7 +1,7 @@
 <form [formGroup]="checkoutFormGroup" (ngSubmit)="onSubmit()" class="reservation-form">
   <h2 class="form-title">{{ 'RESERVATION.MAKE' | translate }}</h2>
   <hr>
-  
+
   <div formGroupName="customer" class="form-group">
     <label for="email">Email</label>
     <input formControlName="email" placeholder="E-mail" class="input-field" />
@@ -12,9 +12,9 @@
     <select formControlName="shipId" class="select-field">
       <option *ngFor="let ship of userShips"
               [value]="ship.id"
-              [disabled]="selectedDockSize && ship.size !== selectedDockSize">
+              [disabled]="(selectedDockSize && ship.size !== selectedDockSize) || (ship.carryingDangerous && hasReservedNeighborDocks(ship.id))">
               ID: {{ ship.id }}, Size: {{ ship.size }}
-        {{ selectedDockSize && ship.size !== selectedDockSize ? ' (unavailable)' : '' }}
+        {{ (selectedDockSize && ship.size !== selectedDockSize) || (ship.carryingDangerous && hasReservedNeighborDocks(ship.id))  ? ' (unavailable)' : '' }}
       </option>
     </select>
 

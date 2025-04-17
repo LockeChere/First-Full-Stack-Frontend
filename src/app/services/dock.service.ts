@@ -37,4 +37,8 @@ export class DockService {
   get getDocks() {
     return this.docks;
   }
+
+  returnFilteredDocks(currentLevel: number) {
+    return this.docks().filter(dock => dock.level === currentLevel);
+  }
 }
