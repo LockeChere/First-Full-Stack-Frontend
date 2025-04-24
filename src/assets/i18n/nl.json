@@ -43,7 +43,8 @@
     "LEVEL1": "Niveau 1",
     "LEVEL2": "Niveau 2",
     "RESERVATION_DETAILS": "Reservatie",
-    "END_TIME": "Eind tijd"
+    "END_TIME": "Eind tijd",
+    "BONUS": "CHEWBACCA-PUNTEN"
   },
 
   "CREATE": {
