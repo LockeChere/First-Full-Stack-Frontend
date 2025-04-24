@@ -234,3 +234,18 @@ $neonColors: (
   width: 100%;
   color: #00a5cc;
 }
+
+.bonus-counter {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  color: #fff;
+
+  .counter-display {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+  animation: multiNeonPulse 8s infinite linear;
+}

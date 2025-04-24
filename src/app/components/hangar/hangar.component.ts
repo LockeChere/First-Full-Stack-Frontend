@@ -1,13 +1,15 @@
-import {Component, effect, inject} from '@angular/core';
+import {Component, effect, inject, OnInit} from '@angular/core';
 import {DockService} from '../../services/dock.service';
 import {NgIf, NgStyle} from '@angular/common';
 import {Dock} from '../../models/dock.model';
-import { Router } from '@angular/router';
+import {NavigationEnd, Router} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import translate from 'translate';
 import {Reservation} from '../../models/reservation';
 import {ReservationService} from '../../services/reservation.service';
 import {AuthService} from '../../services/auth.service';
+import {filter} from 'rxjs';
+import {PointService} from '../../services/point.service';
 
 
 @Component({
@@ -20,10 +22,11 @@ import {AuthService} from '../../services/auth.service';
   templateUrl: './hangar.component.html',
   styleUrl: './hangar.component.scss'
 })
-export class HangarComponent {
+export class HangarComponent implements OnInit {
   private dockService = inject(DockService)
   private router = inject(Router);
   private reservationService = inject(ReservationService);
+  private pointService = inject(PointService);
   protected docksSignal = this.dockService.getDocks;
   protected authService = inject(AuthService);
   protected docks: Dock[] = [];
@@ -31,6 +34,8 @@ export class HangarComponent {
   selectedReservation: Reservation | null = null;
   showReservationDetails = false;
   currentLevel: number = 1;
+
+  points = 1;
 
 
   constructor() {
@@ -61,6 +66,20 @@ export class HangarComponent {
     }
 
     console.log('Docks loaded:', this.docks);
+  }
+
+  ngOnInit(): void {
+  this.updatePoints();
+      this.router.events.pipe(
+          filter(evt => evt instanceof NavigationEnd && this.router.url.endsWith('/hangar'))
+        ).subscribe(() => this.updatePoints());
+  }
+
+  private updatePoints(): void {
+    this.pointService.getTotal().subscribe({
+        next: totalPoints => this.points = totalPoints.points,
+      error: error => console.error('Kon punten niet ophalen', error)
+    });
   }
 
   reserveDock(dockId: number) {
